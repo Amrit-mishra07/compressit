@@ -847,6 +847,12 @@ export const en = {
     receivedPdf: 'Loaded shared PDF on your device.',
     emptyOrWrongType: 'No supported image or PDF file was found in that share.',
   },
+  notFound: {
+    title: 'Page not found — compressit',
+    heading: 'Page not found',
+    body: 'That page does not exist. Head back to compress your files.',
+    backButton: 'Back to compressor',
+  },
   infoImage: {
     howItWorksHeading: 'How image compression works',
     howItWorksSteps: [

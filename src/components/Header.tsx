@@ -34,32 +34,6 @@ const NEXT_THEME: Record<ThemePreference, ThemePreference> = {
   dark: 'system',
 };
 
-function BrandMark() {
-  return (
-    <svg
-      className="brand-mark"
-      viewBox="0 0 64 64"
-      width="28"
-      height="28"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect className="brand-mark-track-top" x="8" y="12" width="48" height="11" rx="5.5" />
-      <rect className="brand-mark-fill-top" x="8" y="12" width="30" height="11" rx="5.5" />
-      <path
-        className="brand-mark-arrow"
-        d="M22 29L32 38L42 29"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <rect className="brand-mark-track-bottom" x="8" y="43" width="48" height="11" rx="5.5" />
-      <rect className="brand-mark-fill-bottom" x="8" y="43" width="38" height="11" rx="5.5" />
-      <rect className="brand-mark-limit" x="47" y="40" width="3.5" height="17" rx="1.75" />
-    </svg>
-  );
-}
-
 export function Header({ showThemeToggle = true }: HeaderProps) {
   const location = useLocation();
   const { lang, dict, localizedPath, setLang } = useI18n();
@@ -91,8 +65,20 @@ export function Header({ showThemeToggle = true }: HeaderProps) {
       </a>
       <header className="site-header">
         <Link className="brand-link" to={localizedPath('/image')}>
-          <BrandMark />
-          <span>{dict.brand.name}</span>
+          <img
+            className="brand-logo brand-logo--light"
+            src="/brand/compressit-logo-light.svg"
+            alt={dict.brand.name}
+            width={129}
+            height={32}
+          />
+          <img
+            className="brand-logo brand-logo--dark"
+            src="/brand/compressit-logo-dark.svg"
+            alt={dict.brand.name}
+            width={129}
+            height={32}
+          />
         </Link>
 
         <div className="header-controls">

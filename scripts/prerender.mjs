@@ -64,13 +64,24 @@ function normalizeSiteUrl(raw) {
   }
 }
 
-function buildHeadLinks(route, siteUrl) {
+function buildHeadLinks(route, siteUrl, title, description) {
   const enHref = siteUrl ? `${siteUrl}${route.enPath}` : route.enPath;
   const hiHref = siteUrl ? `${siteUrl}${route.hiPath}` : route.hiPath;
   const lines = [];
   if (siteUrl) {
-    lines.push(`    <link rel="canonical" href="${escapeAttr(`${siteUrl}${route.path}`)}" />`);
+    const absUrl = `${siteUrl}${route.path}`;
+    const ogImage = `${siteUrl}/brand/og-image.png`;
+    lines.push(`    <link rel="canonical" href="${escapeAttr(absUrl)}" />`);
+    lines.push(`    <meta property="og:url" content="${escapeAttr(absUrl)}" />`);
+    lines.push(`    <meta property="og:image" content="${escapeAttr(ogImage)}" />`);
+    lines.push('    <meta property="og:image:width" content="1200" />');
+    lines.push('    <meta property="og:image:height" content="630" />');
+    lines.push(`    <meta name="twitter:image" content="${escapeAttr(ogImage)}" />`);
   }
+  lines.push(`    <meta property="og:title" content="${escapeAttr(title)}" />`);
+  lines.push(`    <meta property="og:description" content="${escapeAttr(description)}" />`);
+  lines.push(`    <meta name="twitter:title" content="${escapeAttr(title)}" />`);
+  lines.push(`    <meta name="twitter:description" content="${escapeAttr(description)}" />`);
   lines.push(`    <link rel="alternate" hreflang="en" href="${escapeAttr(enHref)}" />`);
   lines.push(`    <link rel="alternate" hreflang="hi" href="${escapeAttr(hiHref)}" />`);
   lines.push(`    <link rel="alternate" hreflang="x-default" href="${escapeAttr(enHref)}" />`);
@@ -89,6 +100,10 @@ function injectIntoTemplate(template, { lang, title, description, headLinks, app
   } else {
     html = html.replace('</head>', `    ${metaDesc}\n  </head>`);
   }
+
+  // Replace base OG/Twitter title & description tags so route-specific tags do not duplicate.
+  html = html.replace(/\s*<meta\s+property="og:(?:title|description|url|image(?::width|:height)?)"[^>]*>/gi, '');
+  html = html.replace(/\s*<meta\s+name="twitter:(?:title|description|image)"[^>]*>/gi, '');
 
   html = html.replace('</head>', `${headLinks}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
@@ -151,7 +166,7 @@ async function main() {
     for (const route of PRERENDER_ROUTES) {
       const appHtml = renderRoute(route.path, route.lang);
       const { title, description } = getRouteHead(route.seoId, route.tool, route.lang);
-      const headLinks = buildHeadLinks(route, siteUrl);
+      const headLinks = buildHeadLinks(route, siteUrl, title, description);
       const finalHtml = injectIntoTemplate(template, {
         lang: route.lang,
         title,

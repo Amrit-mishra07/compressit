@@ -17,6 +17,7 @@ export default defineConfig({
       injectManifest: {
         globPatterns: [
           '**/*.{html,css,ico,svg,png,webmanifest}',
+          'brand/*.webp',
           'assets/index-*.js',
           'assets/hi-*.js',
           'assets/image.worker-*.js',
@@ -24,6 +25,7 @@ export default defineConfig({
           'assets/anek-devanagari-*.woff2',
         ],
         globIgnores: [
+          'brand/og-image.png',
           '**/*.wasm',
           'wasm/**',
           'pdfjs/**',

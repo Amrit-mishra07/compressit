@@ -10,7 +10,7 @@
   "theme_color": "#2348D6",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "/brand/compressit-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

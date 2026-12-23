@@ -252,52 +252,139 @@
   .brand-link {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
     min-block-size: var(--target-min);
-    color: var(--color-ink);
-    font-weight: 700;
-    font-size: 1.25rem;
-    letter-spacing: -0.02em;
     text-decoration: none;
-  }
-
-  .brand-mark {
-    inline-size: 28px;
-    block-size: 28px;
     flex-shrink: 0;
   }
 
-  .brand-mark-track-top {
-    fill: var(--color-accent);
-    opacity: 0.24;
+  .brand-logo {
+    block-size: 32px;
+    inline-size: auto;
+    display: block;
   }
 
-  .brand-mark-fill-top {
-    fill: var(--color-accent);
+  .brand-logo--dark {
+    display: none;
   }
 
-  .brand-mark-arrow {
-    stroke: var(--color-accent-text);
-    fill: none;
+  :root:has(> head > meta[name='color-scheme'][content='dark']) .brand-logo--light {
+    display: none;
   }
 
-  .brand-mark-track-bottom {
-    fill: var(--color-fit);
-    opacity: 0.24;
+  :root:has(> head > meta[name='color-scheme'][content='dark']) .brand-logo--dark {
+    display: block;
   }
 
-  .brand-mark-fill-bottom {
-    fill: var(--color-fit);
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .brand-logo--light {
+      display: none;
+    }
+
+    :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .brand-logo--dark {
+      display: block;
+    }
   }
 
-  .brand-mark-limit {
-    fill: var(--color-ink);
+  /* Mascot illustrations (transparent WebP; soft light panel in dark mode so outlines stay crisp) */
+  .mascot-art-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 16px;
+  }
+
+  .mascot-art-wrap--md {
+    inline-size: 160px;
+    block-size: 160px;
+  }
+
+  .mascot-art-wrap--sm {
+    inline-size: 88px;
+    block-size: 88px;
+    border-radius: 12px;
+  }
+
+  .mascot-art {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  :root:has(> head > meta[name='color-scheme'][content='dark']) .mascot-art-wrap {
+    background-color: #eef2f8;
+    padding: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .mascot-art-wrap {
+      background-color: #eef2f8;
+      padding: 8px;
+    }
+  }
+
+  .mascot-empty-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .mascot-empty-row > p {
+    flex: 1 1 200px;
+    margin: 0;
+  }
+
+  .mascot-state-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .mascot-state-row > div,
+  .mascot-state-row > p {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .mascot-state-text {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .mascot-state-text > p {
+    margin: 0;
   }
 
   .header-controls {
     display: flex;
     align-items: center;
     gap: var(--space-2);
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 420px) {
+    .header-controls {
+      gap: 4px;
+    }
+
+    .primary-nav,
+    .lang-switch {
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .nav-tab,
+    .lang-switch-btn {
+      padding-inline: 8px;
+      font-size: var(--text-xs);
+    }
   }
 
   .primary-nav {
@@ -2279,6 +2366,11 @@
     color: var(--color-ink);
     max-inline-size: 64ch;
     overflow-wrap: break-word;
+  }
+
+  .not-found {
+    padding-block: var(--space-8);
+    align-items: flex-start;
   }
 
   .seo-tips {

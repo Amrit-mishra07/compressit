@@ -11,6 +11,7 @@ export const hiCommon: Pick<
   | 'inAppBrowser'
   | 'leaveWarning'
   | 'shareTarget'
+  | 'notFound'
 > = {
   brand: {
     name: 'compressit',
@@ -73,5 +74,11 @@ export const hiCommon: Pick<
     receivedImages: 'आपके डिवाइस पर शेयर की गई {count} इमेज लोड हो गईं।',
     receivedPdf: 'आपके डिवाइस पर शेयर की गई PDF लोड हो गई।',
     emptyOrWrongType: 'उस शेयर में कोई समर्थित इमेज या PDF फ़ाइल नहीं मिली।',
+  },
+  notFound: {
+    title: 'पेज नहीं मिला — compressit',
+    heading: 'पेज नहीं मिला',
+    body: 'यह पेज मौजूद नहीं है। फ़ाइल कंप्रेस करने के लिए वापस जाएं।',
+    backButton: 'कंप्रेसर पर वापस जाएं',
   },
 };

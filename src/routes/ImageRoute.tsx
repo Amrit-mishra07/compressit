@@ -8,6 +8,7 @@ import { CheckFilePanel } from '../components/CheckFilePanel';
 import { CompareViewer } from '../components/CompareViewer';
 import { Dropzone } from '../components/Dropzone';
 import { LimitGauge } from '../components/LimitGauge';
+import { MascotArt } from '../components/MascotArt';
 import { PhotoCropModal } from '../components/PhotoCropModal';
 import { QualityControls } from '../components/QualityControls';
 import type { QualityControlsState } from '../components/QualityControls';
@@ -501,6 +502,21 @@ export function ImageRoute({ initialMaxKb, seoRouteId }: ImageRouteProps) {
             </ul>
           )}
 
+          {mode === 'compress' &&
+            doneItems.length > 0 &&
+            processingCount === 0 &&
+            errorCount === 0 && (
+              <div className="mascot-state-row">
+                <MascotArt variant="success" size="sm" />
+                <p className="muted-text tabular-nums">
+                  {formatTemplate(dict.batch.summaryCounts, {
+                    done: doneItems.length,
+                    total: totalCount,
+                  })}
+                </p>
+              </div>
+            )}
+
           {mode === 'compress' && (
             <BatchActions
               totalCount={totalCount}
@@ -515,9 +531,12 @@ export function ImageRoute({ initialMaxKb, seoRouteId }: ImageRouteProps) {
           )}
         </section>
       ) : (
-        <p className="muted-text">
-          {mode === 'check' ? dict.imageRoute.checkEmptyHint : dict.imageRoute.dropToStart}
-        </p>
+        <div className="mascot-empty-row">
+          <MascotArt variant="empty-state" lazy />
+          <p className="muted-text">
+            {mode === 'check' ? dict.imageRoute.checkEmptyHint : dict.imageRoute.dropToStart}
+          </p>
+        </div>
       )}
 
       {seoEntry && (

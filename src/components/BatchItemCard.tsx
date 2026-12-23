@@ -22,6 +22,7 @@ import type {
 } from '../types';
 import { formatBytes, percentSaved } from '../core/bytes';
 import { useI18n } from '../i18n';
+import { MascotArt } from './MascotArt';
 import type { TranslationDict } from '../i18n';
 import { LimitGauge } from './LimitGauge';
 
@@ -298,9 +299,12 @@ export function BatchItemCard({
       )}
 
       {item.status === 'error' && item.errorCode && (
-        <div className="notice notice--error" role="alert">
-          <AlertTriangle className="notice-icon" aria-hidden="true" />
-          <p>{formatError(item.errorCode, item.errorDetail)}</p>
+        <div className="notice notice--error mascot-state-row" role="alert">
+          <MascotArt variant="error" size="sm" />
+          <div className="mascot-state-text">
+            <AlertTriangle className="notice-icon" aria-hidden="true" />
+            <p>{formatError(item.errorCode, item.errorDetail)}</p>
+          </div>
         </div>
       )}
 

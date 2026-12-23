@@ -9,6 +9,7 @@ import { usePwaLifecycle } from './hooks/usePwaLifecycle';
 import { WorkStatusProvider } from './hooks/useWorkStatus';
 import { I18nProvider, useI18n, type Locale, type TranslationDict } from './i18n';
 import { ImageRoute } from './routes/ImageRoute';
+import { NotFoundRoute } from './routes/NotFoundRoute';
 import { PdfRoute } from './routes/PdfRoute';
 
 const sourceCodeUrl =
@@ -69,8 +70,8 @@ function AppShell() {
             );
           return <Route key={route.path} path={route.path} element={element} />;
         })}
-        <Route path="/hi/*" element={<Navigate to="/hi/image" replace />} />
-        <Route path="*" element={<Navigate to="/image" replace />} />
+        <Route path="/hi/*" element={<NotFoundRoute />} />
+        <Route path="*" element={<NotFoundRoute />} />
       </Routes>
       <InfoSections sourceCodeUrl={sourceCodeUrl} />
     </div>

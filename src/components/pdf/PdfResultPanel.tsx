@@ -19,6 +19,7 @@ import { useI18n } from '../../i18n';
 import type { TranslationDict } from '../../i18n';
 import { CompareViewer } from '../CompareViewer';
 import { LimitGauge } from '../LimitGauge';
+import { MascotArt } from '../MascotArt';
 
 export interface PdfComparePageData {
   pageIndex: number;
@@ -229,9 +230,14 @@ export function PdfResultPanel({
   return (
     <section className="panel-card" aria-labelledby="pdf-result-heading">
       <div className="panel-header">
-        <h2 id="pdf-result-heading" className="panel-title">
-          {dict.pdf.result.heading}
-        </h2>
+        <div className="mascot-state-row">
+          {(result.outcome === 'met-target' || result.outcome === 'no-target-ok') && (
+            <MascotArt variant="success" size="sm" />
+          )}
+          <h2 id="pdf-result-heading" className="panel-title">
+            {dict.pdf.result.heading}
+          </h2>
+        </div>
         <span className="status-pill">{formatPdfEngineLabel(result.chosenEngine)}</span>
       </div>
 

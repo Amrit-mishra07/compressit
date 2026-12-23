@@ -13,6 +13,7 @@ import { useActiveWorkGuards } from '../hooks/useActiveWorkGuards';
 import { usePdfProcessor } from '../hooks/usePdfProcessor';
 import { useWorkStatus } from '../hooks/useWorkStatus';
 import { useI18n } from '../i18n';
+import { MascotArt } from '../components/MascotArt';
 import { PDF_TARGET_PRESETS } from '../pdf/constants';
 import type { PdfAnalysis, PdfTargetSpec } from '../types/pdf';
 import { canShareFile, shareFile, triggerDownload } from '../utils/download';
@@ -347,6 +348,13 @@ export function PdfRoute({ initialMaxKb, seoRouteId }: PdfRouteProps) {
         <p className="muted-text">{dict.shareTarget.hint}</p>
       )}
 
+      {!selectedFile && !processor.busy && !processor.result && (
+        <div className="mascot-empty-row">
+          <MascotArt variant="empty-state" lazy />
+          <p className="muted-text">{dict.pdf.dropzone.formatsHint}</p>
+        </div>
+      )}
+
       <PdfTargetPicker
         value={target}
         onChange={setTarget}
@@ -354,13 +362,16 @@ export function PdfRoute({ initialMaxKb, seoRouteId }: PdfRouteProps) {
       />
 
       {showErrorBanner && processor.error && (
-        <div className="notice notice--error" role="alert">
-          <AlertTriangle className="notice-icon" aria-hidden="true" />
-          <p>
-            {formatPdfError(processor.error.code, {
-              ...(processor.error.detail ? { detail: processor.error.detail } : {}),
-            })}
-          </p>
+        <div className="notice notice--error mascot-state-row" role="alert">
+          <MascotArt variant="error" size="sm" />
+          <div className="mascot-state-text">
+            <AlertTriangle className="notice-icon" aria-hidden="true" />
+            <p>
+              {formatPdfError(processor.error.code, {
+                ...(processor.error.detail ? { detail: processor.error.detail } : {}),
+              })}
+            </p>
+          </div>
         </div>
       )}
 
