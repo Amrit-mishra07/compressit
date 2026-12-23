@@ -1,0 +1,65 @@
+{
+  "name": "compressit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Amrit-mishra07/compressit.git"
+  },
+  "homepage": "https://github.com/Amrit-mishra07/compressit",
+  "scripts": {
+    "pdf:assets": "node scripts/copy-pdf-assets.mjs",
+    "dev": "node scripts/copy-pdf-assets.mjs && vite",
+    "build": "node scripts/copy-pdf-assets.mjs && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test": "node scripts/copy-pdf-assets.mjs && vitest run",
+    "test:e2e": "playwright test",
+    "bench": "node scripts/bench.ts",
+    "corpus": "python3 scripts/generate-corpus.py"
+  },
+  "dependencies": {
+    "@cantoo/pdf-lib": "2.11.1",
+    "@fontsource-variable/anek-devanagari": "5.3.1",
+    "@fontsource-variable/anek-latin": "5.3.1",
+    "@jsquash/jpeg": "1.6.0",
+    "@jsquash/oxipng": "2.3.0",
+    "@jsquash/resize": "2.1.1",
+    "@jsquash/webp": "1.5.0",
+    "@okathira/ghostpdl-wasm": "1.1.0",
+    "fflate": "0.8.4",
+    "heic-to": "1.6.7",
+    "jpeg-js": "0.4.4",
+    "lucide-react": "1.89.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.3",
+    "upng-js": "2.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/upng-js": "2.1.5",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.0.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2",
+    "workbox-core": "7.4.1",
+    "workbox-expiration": "7.4.1",
+    "workbox-precaching": "7.4.1",
+    "workbox-routing": "7.4.1",
+    "workbox-strategies": "7.4.1",
+    "workbox-window": "7.4.1"
+  }
+}

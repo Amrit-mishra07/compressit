@@ -1,0 +1,51 @@
+[package]
+edition = "2021"
+rust-version = "1.80.0"
+name = "v_frame"
+version = "0.3.9"
+authors = ["Luca Barbato <lu_zero@gentoo.org>"]
+build = false
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "Video Frame data structures, originally part of rav1e (patched: removed unused wasm-bindgen attr)"
+readme = "README.md"
+license = "BSD-2-Clause"
+repository = "https://github.com/rust-av/v_frame"
+
+[features]
+profiling = ["dep:profiling"]
+serialize = [
+    "serde",
+    "aligned-vec/serde",
+]
+tracing = [
+    "profiling",
+    "dep:tracing",
+    "profiling/profile-with-tracing",
+]
+
+[lib]
+name = "v_frame"
+path = "src/lib.rs"
+
+[dependencies.aligned-vec]
+version = ">=0.5.0, <0.7"
+
+[dependencies.num-traits]
+version = "0.2"
+
+[dependencies.profiling]
+version = "1"
+optional = true
+
+[dependencies.serde]
+version = "1.0"
+features = ["derive"]
+optional = true
+
+[dependencies.tracing]
+version = "0.1.40"
+optional = true

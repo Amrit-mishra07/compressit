@@ -1,0 +1,1261 @@
+{
+  "schemaVersion": 1,
+  "seed": 20261222,
+  "syntheticOnly": true,
+  "zeroPii": true,
+  "generator": "scripts/generate-corpus.py",
+  "capabilities": {
+    "heicEncodeAvailable": false,
+    "heicNote": "No libheif/heif-enc encoder available locally; ImageMagick lacks coders/heic.la and ffmpeg has no HEIC muxer. fake-heic-renamed.jpg is a header-only ftyp(heic/mif1) buffer for magic-byte mismatch tests (syntheticMagicOnly: true).",
+    "devanagariFontAvailable": true,
+    "devanagariFont": "Noto Sans Devanagari (shaped via ImageMagick Pango)",
+    "displayP3IccSource": "Procedurally constructed ICC v2.4 RGB Matrix/TRC Display P3 (Bradford D65->D50)"
+  },
+  "batch15": {
+    "description": "14 clean varied JPEG files + 1 corrupt file (corrupt-random.jpg) for partial-batch resilience tests.",
+    "cleanFiles": [
+      "batch-01.jpg",
+      "batch-02.jpg",
+      "batch-03.jpg",
+      "batch-04.jpg",
+      "batch-05.jpg",
+      "batch-06.jpg",
+      "batch-07.jpg",
+      "batch-08.jpg",
+      "batch-09.jpg",
+      "batch-10.jpg",
+      "batch-11.jpg",
+      "batch-12.jpg",
+      "batch-13.jpg",
+      "batch-14.jpg"
+    ],
+    "corruptFile": "corrupt-random.jpg",
+    "expectedCompleted": 14,
+    "expectedFailed": 1
+  },
+  "fixtureCount": 50,
+  "fixtures": [
+    {
+      "filename": "animated.apng",
+      "path": "tests/fixtures/generated/animated.apng",
+      "role": "animated-apng",
+      "bytes": 3528,
+      "sha256": "330c47abc651dfe6a32660ada9357b0d7e762c24dff765324f10ef575c51a4de",
+      "width": 128,
+      "height": 128,
+      "format": "apng",
+      "flags": [
+        "animated",
+        "apng",
+        "actl",
+        "warn"
+      ],
+      "bitDepth": 8,
+      "colorType": 6,
+      "hasAlpha": true,
+      "hasIcc": false,
+      "animated": true
+    },
+    {
+      "filename": "animated.webp",
+      "path": "tests/fixtures/generated/animated.webp",
+      "role": "animated-webp",
+      "bytes": 3798,
+      "sha256": "ef60293e5416a91bb022b676d4d3bcc834b0f9f596864a9a979a2d3eb51062a6",
+      "width": 128,
+      "height": 128,
+      "format": "webp",
+      "flags": [
+        "animated",
+        "webp",
+        "anim-chunk",
+        "warn"
+      ],
+      "animated": true,
+      "chunks": [
+        "VP8X",
+        "ANIM",
+        "ANMF",
+        "ANMF",
+        "ANMF",
+        "ANMF",
+        "ANMF",
+        "ANMF"
+      ]
+    },
+    {
+      "filename": "batch-01.jpg",
+      "path": "tests/fixtures/generated/batch-01.jpg",
+      "role": "batch-clean-item",
+      "bytes": 7254,
+      "sha256": "95d0c11127565942ad16f77dad82ad903a7ffcc902542f100808b3c3ba2ddb4b",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-02.jpg",
+      "path": "tests/fixtures/generated/batch-02.jpg",
+      "role": "batch-clean-item",
+      "bytes": 7351,
+      "sha256": "1b34eb103fcafb6ca80b6777d46fab2c2522e7c05e2692c55cea88b614334937",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-03.jpg",
+      "path": "tests/fixtures/generated/batch-03.jpg",
+      "role": "batch-clean-item",
+      "bytes": 7309,
+      "sha256": "a04f9886cb55f068558cdb6c0018c47b25dc3be6e73c5a0dc88dd1c73150e7af",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-04.jpg",
+      "path": "tests/fixtures/generated/batch-04.jpg",
+      "role": "batch-clean-item",
+      "bytes": 7392,
+      "sha256": "d570da884cb6f87b3b82a31cfc24092446da56a4e5de65d0114b093b1a6e6632",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-05.jpg",
+      "path": "tests/fixtures/generated/batch-05.jpg",
+      "role": "batch-clean-item",
+      "bytes": 7363,
+      "sha256": "5d471feaa2782d6a43454b48c418750d351866c8516ecd0c045c19dbecf07bc1",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-06.jpg",
+      "path": "tests/fixtures/generated/batch-06.jpg",
+      "role": "batch-clean-item",
+      "bytes": 7277,
+      "sha256": "baac9d53dd3aec038a84785ac0a8e224af2f3c2a7862cb99643b8bdeea24628e",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-07.jpg",
+      "path": "tests/fixtures/generated/batch-07.jpg",
+      "role": "batch-clean-item",
+      "bytes": 7217,
+      "sha256": "4ee818edb14a878a7339d2637639483b7c0cd58c3071320bb165fc5e6ddfc2ea",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-08.jpg",
+      "path": "tests/fixtures/generated/batch-08.jpg",
+      "role": "batch-clean-item",
+      "bytes": 7440,
+      "sha256": "80e91d41acf05f33988a56a3ed0e7001e076cad4a5bedc14c6f8af27e3b83893",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-09.jpg",
+      "path": "tests/fixtures/generated/batch-09.jpg",
+      "role": "batch-clean-item",
+      "bytes": 7759,
+      "sha256": "ef51fa7aaf5ead328911be1f822853a3b94a0dadf1f905992d472add34c8c020",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-10.jpg",
+      "path": "tests/fixtures/generated/batch-10.jpg",
+      "role": "batch-clean-item",
+      "bytes": 7972,
+      "sha256": "fb15f9acbcb18b0283f9037029395eb5629069324869da9151f62b16b1bda7a0",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-11.jpg",
+      "path": "tests/fixtures/generated/batch-11.jpg",
+      "role": "batch-clean-item",
+      "bytes": 8002,
+      "sha256": "9ee09a126d1e5764f25445abcb13f655314c1feb1e79293c376c6932361dbcfd",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-12.jpg",
+      "path": "tests/fixtures/generated/batch-12.jpg",
+      "role": "batch-clean-item",
+      "bytes": 8044,
+      "sha256": "f45362ce1e9ac4487f8b58012d12bb5f62d2013328d5b710db4846b2610b845f",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-13.jpg",
+      "path": "tests/fixtures/generated/batch-13.jpg",
+      "role": "batch-clean-item",
+      "bytes": 8067,
+      "sha256": "12b068593e9d57604f4ccae52ffdfb2160d5bde2b1e2966c7f8040303c28a445",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "batch-14.jpg",
+      "path": "tests/fixtures/generated/batch-14.jpg",
+      "role": "batch-clean-item",
+      "bytes": 8112,
+      "sha256": "fd0d12fb3ad3a4f460316bb86f70418b405539854b21f0a5743a6d09ad688d4b",
+      "width": 320,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "batch-15",
+        "clean",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "bomb-dims.png",
+      "path": "tests/fixtures/generated/bomb-dims.png",
+      "role": "header-bomb-guard",
+      "bytes": 66,
+      "sha256": "48d2d74116db7a1b861a2d82e2d0f4f6d109a71bfaddd73b009502651040ffb4",
+      "width": 30000,
+      "height": 30000,
+      "format": "png",
+      "flags": [
+        "hostile",
+        "bomb-dims",
+        "30000x30000",
+        "header-only"
+      ],
+      "bitDepth": 8,
+      "headerOnlyBomb": true,
+      "chunks": [
+        "IHDR",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "filename": "corrupt-random.jpg",
+      "path": "tests/fixtures/generated/corrupt-random.jpg",
+      "role": "corrupt-random-bytes",
+      "bytes": 2048,
+      "sha256": "d48ff72f079b16a84aebecf00ebc3e44ddce18857c169eb3d09b62f851806b47",
+      "width": null,
+      "height": null,
+      "format": "corrupt",
+      "flags": [
+        "hostile",
+        "corrupt"
+      ]
+    },
+    {
+      "filename": "exif-orient-1.jpg",
+      "path": "tests/fixtures/generated/exif-orient-1.jpg",
+      "role": "exif-orientation-1",
+      "bytes": 7983,
+      "sha256": "924a6670b1cc3096ab073c72c2b8ffee791dc6d0b159cadccc3a3ff92b7c23f9",
+      "width": 240,
+      "height": 160,
+      "format": "jpeg",
+      "flags": [
+        "exif",
+        "orientation-1",
+        "pixel-verify"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "exifOrientation": 1
+    },
+    {
+      "filename": "exif-orient-2.jpg",
+      "path": "tests/fixtures/generated/exif-orient-2.jpg",
+      "role": "exif-orientation-2",
+      "bytes": 7971,
+      "sha256": "2ed962c255213354720107aea6d29792ea878a109ae64e57972db54e2e4eb44a",
+      "width": 240,
+      "height": 160,
+      "format": "jpeg",
+      "flags": [
+        "exif",
+        "orientation-2",
+        "pixel-verify"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "exifOrientation": 2
+    },
+    {
+      "filename": "exif-orient-3.jpg",
+      "path": "tests/fixtures/generated/exif-orient-3.jpg",
+      "role": "exif-orientation-3",
+      "bytes": 7968,
+      "sha256": "3521b6df593be3a197c23584460a189f102482a48ad07b730c5142986d4ec654",
+      "width": 240,
+      "height": 160,
+      "format": "jpeg",
+      "flags": [
+        "exif",
+        "orientation-3",
+        "pixel-verify"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "exifOrientation": 3
+    },
+    {
+      "filename": "exif-orient-4.jpg",
+      "path": "tests/fixtures/generated/exif-orient-4.jpg",
+      "role": "exif-orientation-4",
+      "bytes": 7981,
+      "sha256": "adb1a52000d5882e948e387c410291b50887d52564da29ab1caad04b8283f40d",
+      "width": 240,
+      "height": 160,
+      "format": "jpeg",
+      "flags": [
+        "exif",
+        "orientation-4",
+        "pixel-verify"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "exifOrientation": 4
+    },
+    {
+      "filename": "exif-orient-5.jpg",
+      "path": "tests/fixtures/generated/exif-orient-5.jpg",
+      "role": "exif-orientation-5",
+      "bytes": 7973,
+      "sha256": "e166c3ea3fdaba3ff9fb609f66ae45b2c49f47e0801cbae4331168e10215a63a",
+      "width": 160,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "exif",
+        "orientation-5",
+        "pixel-verify"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "exifOrientation": 5
+    },
+    {
+      "filename": "exif-orient-6.jpg",
+      "path": "tests/fixtures/generated/exif-orient-6.jpg",
+      "role": "exif-orientation-6",
+      "bytes": 7987,
+      "sha256": "10e40cc8462557773ec7a2c3ee146e14ae022a3b6b64784aaf1f540627d17f3b",
+      "width": 160,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "exif",
+        "orientation-6",
+        "pixel-verify"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "exifOrientation": 6
+    },
+    {
+      "filename": "exif-orient-7.jpg",
+      "path": "tests/fixtures/generated/exif-orient-7.jpg",
+      "role": "exif-orientation-7",
+      "bytes": 7996,
+      "sha256": "c42b68fca41c2c6b96390ec76b398b33001cb1df1dafd7048e6a394e8fb17f0c",
+      "width": 160,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "exif",
+        "orientation-7",
+        "pixel-verify"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "exifOrientation": 7
+    },
+    {
+      "filename": "exif-orient-8.jpg",
+      "path": "tests/fixtures/generated/exif-orient-8.jpg",
+      "role": "exif-orientation-8",
+      "bytes": 7977,
+      "sha256": "ada017e3777d54c332af8e0a786122c8665f5480a954f254c9bc6f8b640019ac",
+      "width": 160,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "exif",
+        "orientation-8",
+        "pixel-verify"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "exifOrientation": 8
+    },
+    {
+      "filename": "fake-heic-renamed.jpg",
+      "path": "tests/fixtures/generated/fake-heic-renamed.jpg",
+      "role": "magic-byte-heic-mismatch",
+      "bytes": 28,
+      "sha256": "239d8cb040fa389ce2795a8242bbd26a7790b0507c814557c3adc2e2ad658eb8",
+      "width": null,
+      "height": null,
+      "format": "heic-ftyp-stub",
+      "flags": [
+        "magic-only",
+        "heic-ftyp",
+        "extension-mismatch"
+      ],
+      "syntheticMagicOnly": true,
+      "expectedMagic": "heic",
+      "note": "Header-only ISO BMFF ftyp(heic/mif1) buffer for magic-byte mismatch tests; not decodable HEIC."
+    },
+    {
+      "filename": "flat-graphic.png",
+      "path": "tests/fixtures/generated/flat-graphic.png",
+      "role": "flat-graphic-quant-bench",
+      "bytes": 12589,
+      "sha256": "7a54a2435200240ce4c6f372c01d3cea8374432dfd32357ba3ab97ce04f324ce",
+      "width": 600,
+      "height": 400,
+      "format": "png",
+      "flags": [
+        "flat-graphic",
+        "quantize-bench",
+        "few-colors"
+      ],
+      "bitDepth": 8,
+      "colorType": 2,
+      "hasAlpha": false,
+      "hasIcc": false,
+      "animated": false
+    },
+    {
+      "filename": "marksheet-scan.png",
+      "path": "tests/fixtures/generated/marksheet-scan.png",
+      "role": "document-marksheet-scan",
+      "bytes": 2445358,
+      "sha256": "74701ac5cb9c6fb1a96febdc766df42ddea67bea4aa548d8cba3843a438452b1",
+      "width": 1200,
+      "height": 1600,
+      "format": "png",
+      "flags": [
+        "document",
+        "table",
+        "devanagari",
+        "shadowed"
+      ],
+      "bitDepth": 8,
+      "colorType": 2,
+      "hasAlpha": false,
+      "hasIcc": false,
+      "animated": false
+    },
+    {
+      "filename": "pdf-locked.pdf",
+      "path": "tests/fixtures/generated/pdf-locked.pdf",
+      "role": "pdf-encrypted-check",
+      "bytes": 658,
+      "sha256": "2cf01afb43e768125ba023f3b84341e740fa60497ad068cd9b5dd632eb5524d7",
+      "width": null,
+      "height": null,
+      "format": "pdf",
+      "flags": [
+        "pdf",
+        "encrypted",
+        "locked"
+      ],
+      "encrypted": true
+    },
+    {
+      "filename": "pdf-unlocked.pdf",
+      "path": "tests/fixtures/generated/pdf-unlocked.pdf",
+      "role": "pdf-unlocked-check",
+      "bytes": 352,
+      "sha256": "41e68d741e3479af167e3a30300be466cf4f1ddd341566e0dea4d0265a2eca4b",
+      "width": null,
+      "height": null,
+      "format": "pdf",
+      "flags": [
+        "pdf",
+        "unlocked"
+      ],
+      "encrypted": false
+    },
+    {
+      "filename": "photo-12mp.jpg",
+      "path": "tests/fixtures/generated/photo-12mp.jpg",
+      "role": "realistic-photo-12mp",
+      "bytes": 1888782,
+      "sha256": "9c54064406a5807ebda78fbc6c774cc23524e39c25964fa0c733ee624fd9e05f",
+      "width": 4000,
+      "height": 3000,
+      "format": "jpeg",
+      "flags": [
+        "photo",
+        "exif",
+        "gps",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "exifOrientation": 1,
+      "hasGpsIfd": true
+    },
+    {
+      "filename": "photo-48mp.jpg",
+      "path": "tests/fixtures/generated/photo-48mp.jpg",
+      "role": "canvas-cap-48mp",
+      "bytes": 5390540,
+      "sha256": "c6ec4300bcd16da626cb9a2ea1e32fcaed38fc33e5397b6125b43c20703beb60",
+      "width": 8000,
+      "height": 6000,
+      "format": "jpeg",
+      "flags": [
+        "photo",
+        "over-canvas-cap",
+        "48mp"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "photo-cmyk.jpg",
+      "path": "tests/fixtures/generated/photo-cmyk.jpg",
+      "role": "cmyk-jpeg",
+      "bytes": 3480,
+      "sha256": "93536987d3faee5f528cef1ac9d8448f4c137ce8b9a1c6bae0a5de5f83e3fd52",
+      "width": 480,
+      "height": 320,
+      "format": "jpeg",
+      "flags": [
+        "cmyk",
+        "4-channel",
+        "warn"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 4,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "CMYK"
+    },
+    {
+      "filename": "photo-display-p3.jpg",
+      "path": "tests/fixtures/generated/photo-display-p3.jpg",
+      "role": "wide-gamut-p3-jpeg",
+      "bytes": 10587,
+      "sha256": "6490fb5695d3b5e67f42c9d1f1248d00ac09a1bc06ede31cb6bcd9bec40df72c",
+      "width": 600,
+      "height": 400,
+      "format": "jpeg",
+      "flags": [
+        "icc",
+        "display-p3",
+        "baseline-jpeg"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": true,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "iccDescription": "Display P3",
+      "p3ToSrgbMeanDelta": 10.38
+    },
+    {
+      "filename": "photo-display-p3.png",
+      "path": "tests/fixtures/generated/photo-display-p3.png",
+      "role": "wide-gamut-p3-png",
+      "bytes": 2452,
+      "sha256": "e74a3ad1893b7e53eabfff8f3094329f031820621ec0c57adf6258c8e6fb46fb",
+      "width": 600,
+      "height": 400,
+      "format": "png",
+      "flags": [
+        "icc",
+        "display-p3",
+        "png"
+      ],
+      "bitDepth": 8,
+      "colorType": 2,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "animated": false,
+      "iccDescription": "Display P3",
+      "p3ToSrgbMeanDelta": 10.38
+    },
+    {
+      "filename": "photo-exif-rot6.jpg",
+      "path": "tests/fixtures/generated/photo-exif-rot6.jpg",
+      "role": "exif-orientation-6-photo",
+      "bytes": 21006,
+      "sha256": "721de6364a695fce483620c3261b4d2c34b22c7cea26024987c5c7455f8f702b",
+      "width": 480,
+      "height": 640,
+      "format": "jpeg",
+      "flags": [
+        "exif",
+        "orientation-6",
+        "swap-dims"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB",
+      "exifOrientation": 6
+    },
+    {
+      "filename": "photo-gps-meta.jpg",
+      "path": "tests/fixtures/generated/photo-gps-meta.jpg",
+      "role": "metadata-rich-jpeg",
+      "bytes": 106310,
+      "sha256": "f31d4882318fdae53c601ef4f70d28ef5ef8e65d97a669fc88a6d779648e7b70",
+      "width": 800,
+      "height": 600,
+      "format": "jpeg",
+      "flags": [
+        "exif",
+        "gps",
+        "xmp",
+        "com",
+        "strip-test"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": true,
+        "hasXmp": true,
+        "hasIcc": false,
+        "hasCom": true
+      },
+      "mode": "RGB",
+      "exifOrientation": 1,
+      "hasGpsIfd": true
+    },
+    {
+      "filename": "photo-progressive.jpg",
+      "path": "tests/fixtures/generated/photo-progressive.jpg",
+      "role": "progressive-jpeg",
+      "bytes": 83976,
+      "sha256": "eb296891b91248e5b8b2fb79d1d806d0f323e2c887bca9c922ca91904b4e90ca",
+      "width": 800,
+      "height": 600,
+      "format": "jpeg",
+      "flags": [
+        "progressive",
+        "sof2",
+        "warn"
+      ],
+      "jpeg": {
+        "sof": "SOF2",
+        "progressive": true,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "png-16bit.png",
+      "path": "tests/fixtures/generated/png-16bit.png",
+      "role": "png-16bit-rgb",
+      "bytes": 1063492,
+      "sha256": "48ee886a6e135032d5aa34951a86525b081ba34391bc255c196ca7d2dab49544",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "flags": [
+        "16-bit",
+        "png",
+        "high-precision"
+      ],
+      "bitDepth": 16,
+      "colorType": 2,
+      "hasAlpha": false,
+      "hasIcc": false,
+      "animated": false
+    },
+    {
+      "filename": "png-renamed-as.jpg",
+      "path": "tests/fixtures/generated/png-renamed-as.jpg",
+      "role": "extension-mismatch-png-as-jpg",
+      "bytes": 12589,
+      "sha256": "7a54a2435200240ce4c6f372c01d3cea8374432dfd32357ba3ab97ce04f324ce",
+      "width": 600,
+      "height": 400,
+      "format": "png",
+      "flags": [
+        "mismatch",
+        "png-magic",
+        "jpg-ext"
+      ],
+      "bitDepth": 8,
+      "colorType": 2,
+      "hasAlpha": false,
+      "hasIcc": false,
+      "animated": false
+    },
+    {
+      "filename": "screenshot-ui.png",
+      "path": "tests/fixtures/generated/screenshot-ui.png",
+      "role": "screenshot-ui",
+      "bytes": 60934,
+      "sha256": "8967173826f27813299b2b086ebd3f5a3594c0c3d870134668bb33cbd49a629d",
+      "width": 1280,
+      "height": 800,
+      "format": "png",
+      "flags": [
+        "screenshot",
+        "thin-text",
+        "flat-neutral"
+      ],
+      "bitDepth": 8,
+      "colorType": 2,
+      "hasAlpha": false,
+      "hasIcc": false,
+      "animated": false
+    },
+    {
+      "filename": "signature-shadowed.jpg",
+      "path": "tests/fixtures/generated/signature-shadowed.jpg",
+      "role": "signature-cleanup-shadowed",
+      "bytes": 30983,
+      "sha256": "6dff26aba9080841ecf91f91615858144d0a8d2d65597286cf8a1620baa9ed62",
+      "width": 600,
+      "height": 240,
+      "format": "jpeg",
+      "flags": [
+        "signature",
+        "shadowed",
+        "skewed",
+        "specks"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "small-clean-sig.png",
+      "path": "tests/fixtures/generated/small-clean-sig.png",
+      "role": "small-clean-signature",
+      "bytes": 1897,
+      "sha256": "62f203ce0052c2708326e99ca97a0495bf05a4996b78ca40d855abae095f0b59",
+      "width": 420,
+      "height": 180,
+      "format": "png",
+      "flags": [
+        "signature",
+        "clean",
+        "resize-140x60"
+      ],
+      "bitDepth": 8,
+      "colorType": 2,
+      "hasAlpha": false,
+      "hasIcc": false,
+      "animated": false
+    },
+    {
+      "filename": "thumb-impression.jpg",
+      "path": "tests/fixtures/generated/thumb-impression.jpg",
+      "role": "thumb-impression-ridges",
+      "bytes": 59159,
+      "sha256": "a8ba70c5503ba3a9eec1e1e46fb21fe19070782b0c3d79c5a7f896a36f2ed1df",
+      "width": 480,
+      "height": 480,
+      "format": "jpeg",
+      "flags": [
+        "thumb",
+        "no-binarize",
+        "ridge-detail"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    },
+    {
+      "filename": "transparent-logo.png",
+      "path": "tests/fixtures/generated/transparent-logo.png",
+      "role": "transparent-rgba-logo",
+      "bytes": 71552,
+      "sha256": "6b7964d58ecdc8b79fa5c7e5c0bae081388049034702caa67dd5f1cb81427de8",
+      "width": 512,
+      "height": 512,
+      "format": "png",
+      "flags": [
+        "rgba",
+        "alpha",
+        "semi-transparent"
+      ],
+      "bitDepth": 8,
+      "colorType": 6,
+      "hasAlpha": true,
+      "hasIcc": false,
+      "animated": false,
+      "alphaStats": {
+        "min": 0,
+        "max": 255,
+        "semiTransparentPixels": 151228
+      }
+    },
+    {
+      "filename": "truncated.jpg",
+      "path": "tests/fixtures/generated/truncated.jpg",
+      "role": "truncated-jpeg",
+      "bytes": 3991,
+      "sha256": "44670e46e755e66962c17fe0ebcf8f0bd5dc436ceabf6b3e3aa2162a0a6f1048",
+      "width": null,
+      "height": null,
+      "format": "jpeg",
+      "flags": [
+        "hostile",
+        "truncated",
+        "no-eoi"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": false,
+        "hasExif": true,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      }
+    },
+    {
+      "filename": "truncated.png",
+      "path": "tests/fixtures/generated/truncated.png",
+      "role": "truncated-png",
+      "bytes": 948,
+      "sha256": "269d3c318cc8309ad910f9b61134c2b1be6ab6efa327ea1fec197d7dc5df2afd",
+      "width": 420,
+      "height": 180,
+      "format": "png",
+      "flags": [
+        "hostile",
+        "truncated",
+        "no-iend"
+      ],
+      "png": {
+        "validSig": true,
+        "chunks": [
+          "IHDR",
+          "IDAT"
+        ],
+        "width": 420,
+        "height": 180,
+        "bitDepth": 8,
+        "colorType": 2,
+        "hasIend": false,
+        "hasActl": false,
+        "hasIccp": false,
+        "hasAlpha": false
+      }
+    },
+    {
+      "filename": "zero-byte.jpg",
+      "path": "tests/fixtures/generated/zero-byte.jpg",
+      "role": "zero-byte-file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "width": null,
+      "height": null,
+      "format": "empty",
+      "flags": [
+        "hostile",
+        "zero-byte"
+      ]
+    },
+    {
+      "filename": "आवेदन_फ़ोटो_बहुत_लंबा_नाम_2026.jpg",
+      "path": "tests/fixtures/generated/आवेदन_फ़ोटो_बहुत_लंबा_नाम_2026.jpg",
+      "role": "risky-filename-devanagari-long",
+      "bytes": 11847,
+      "sha256": "32c445ae1f1d4df9208a50094ed0a4d593a6a3387ab5f70815a84fda941a2351",
+      "width": 260,
+      "height": 300,
+      "format": "jpeg",
+      "flags": [
+        "unicode-filename",
+        "devanagari",
+        "long-name"
+      ],
+      "jpeg": {
+        "sof": "SOF0",
+        "progressive": false,
+        "sofComponents": 3,
+        "hasEoi": true,
+        "hasExif": false,
+        "hasXmp": false,
+        "hasIcc": false,
+        "hasCom": false
+      },
+      "mode": "RGB"
+    }
+  ]
+}

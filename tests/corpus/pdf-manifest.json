@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "seed": 20261222,
+  "syntheticOnly": true,
+  "zeroPii": true,
+  "generator": "scripts/generate-pdf-corpus.mjs",
+  "capabilities": {
+    "pdfLibVersion": "2.11.1",
+    "pdfjsVersion": "6.5.438",
+    "devanagariRenderer": "rsvg-convert 2.63.5 (Cairo + Noto Sans Devanagari)",
+    "rasterHelperPython": "miniconda3/envs/ml_lab/bin/python (Pillow + numpy)",
+    "cryptoHelperPython": "/usr/bin/python3 (cryptography)",
+    "opensslCmsVerified": true
+  },
+  "fixtureCount": 19,
+  "fixtures": [
+    {
+      "filename": "photo-heavy.pdf",
+      "path": "tests/fixtures/pdf/generated/photo-heavy.pdf",
+      "role": "photo-heavy",
+      "pages": 4,
+      "bytes": 1696814,
+      "flags": [
+        "photos",
+        "shared-xobject",
+        "multipage"
+      ],
+      "sha256": "4d4df084acc5ff65b6ef8b6cedf9efce3145490a6a6b6066b5c650e1c75c7c93",
+      "verified": {
+        "uniqueXObjectCount": 5,
+        "maxSharedPages": 4,
+        "imageOps": 12
+      }
+    },
+    {
+      "filename": "smask-image.pdf",
+      "path": "tests/fixtures/pdf/generated/smask-image.pdf",
+      "role": "smask-image",
+      "pages": 1,
+      "bytes": 775302,
+      "flags": [
+        "smask",
+        "alpha",
+        "colored-bg"
+      ],
+      "sha256": "df1ba47286fa8806b5e22844dd9dfa9dc12ddf70f858fce04373c21db37095e2",
+      "verified": {
+        "imageCount": 2,
+        "hasPairedSMask": true,
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "filename": "long-scan.pdf",
+      "path": "tests/fixtures/pdf/generated/long-scan.pdf",
+      "role": "long-scan",
+      "pages": 12,
+      "bytes": 2617062,
+      "flags": [
+        "scan",
+        "shadowed",
+        "multipage",
+        "mrc"
+      ],
+      "sha256": "2ca467f75fd7d5de25b79e3e413cb8ebb8042819f32faf56afcc44e6237774a1",
+      "verified": {
+        "imageOps": 12
+      }
+    },
+    {
+      "filename": "ocr-scan.pdf",
+      "path": "tests/fixtures/pdf/generated/ocr-scan.pdf",
+      "role": "ocr-scan",
+      "pages": 2,
+      "bytes": 386141,
+      "flags": [
+        "scan",
+        "ocr",
+        "invisible-text-3tr",
+        "multipage"
+      ],
+      "sha256": "ee043504c332b62e83f9ad987c2109fcc36b47b0bf66862e062d482b70335729",
+      "verified": {
+        "has3Tr": true,
+        "imageOps": 2,
+        "hasOcrStrings": true,
+        "rawContains3Tr": false,
+        "pageCharCounts": [
+          421,
+          421
+        ]
+      }
+    },
+    {
+      "filename": "digital-vector.pdf",
+      "path": "tests/fixtures/pdf/generated/digital-vector.pdf",
+      "role": "digital-vector",
+      "pages": 2,
+      "bytes": 53621,
+      "flags": [
+        "vector",
+        "no-raster",
+        "embedded-font"
+      ],
+      "sha256": "d175c826961b6ea366e3a05caa755dce3956358af338fded092509fdd6304d7c",
+      "verified": {
+        "imageOps": 0,
+        "hasText": true
+      }
+    },
+    {
+      "filename": "hindi-text.pdf",
+      "path": "tests/fixtures/pdf/generated/hindi-text.pdf",
+      "role": "hindi-text",
+      "pages": 1,
+      "bytes": 32986,
+      "flags": [
+        "devanagari",
+        "hindi",
+        "nukta",
+        "virama",
+        "matras"
+      ],
+      "sha256": "3c4058cd2e713f20fa00f752c2a4fd32847057e2f18eb8dd69554032bb6cade1",
+      "verified": {
+        "devanagariCodepoints": 594,
+        "hasVirama": true,
+        "hasNukta": true,
+        "hasMatras": true,
+        "extractedFffdCount": 31,
+        "note": "Generated with rsvg-convert (Cairo + Noto Sans Devanagari); Cairo emits /ActualText + <fffd> ToUnicode for reordered i-matra/reph glyphs, which pdfjs-dist getTextContent() does not substitute."
+      }
+    },
+    {
+      "filename": "signed-pdf.pdf",
+      "path": "tests/fixtures/pdf/generated/signed-pdf.pdf",
+      "role": "signed-pdf",
+      "pages": 1,
+      "bytes": 19343,
+      "flags": [
+        "signed",
+        "acroform",
+        "cms-detached"
+      ],
+      "sha256": "5ab3ab9f837cb72d483a3442a5f1f70e4f076e6581066c88d34d3d98ea3e5579",
+      "verified": {
+        "byteRangeMathOk": true,
+        "opensslCmsVerified": true,
+        "fieldCount": 1,
+        "pdfjsSignatures": 1
+      },
+      "byteRange": [
+        0,
+        2466,
+        18852,
+        491
+      ],
+      "signatureDerBytes": 1278
+    },
+    {
+      "filename": "locked-open.pdf",
+      "path": "tests/fixtures/pdf/generated/locked-open.pdf",
+      "role": "locked-open",
+      "pages": 1,
+      "bytes": 2708,
+      "flags": [
+        "encrypted",
+        "aes-256",
+        "open-password"
+      ],
+      "password": "test-open-123",
+      "sha256": "2fe83450ac460679ef6da560e49baf15c224ba4ffd0c99858c0698d4fe794f61",
+      "verified": {
+        "needPassword": true,
+        "wrongPasswordRejected": true,
+        "openedWithPassword": true
+      },
+      "ownerPassword": "test-owner-456"
+    },
+    {
+      "filename": "restrictions-only.pdf",
+      "path": "tests/fixtures/pdf/generated/restrictions-only.pdf",
+      "role": "restrictions-only",
+      "pages": 1,
+      "bytes": 2636,
+      "flags": [
+        "encrypted",
+        "aes-256",
+        "restrictions-only"
+      ],
+      "sha256": "01f5bc0959471cc3e158f958acc15bf97b1a15fea3a728801f291bb7c5cbaeff",
+      "verified": {
+        "openedWithoutPassword": true,
+        "rawPermissions": [],
+        "permissions": {
+          "print": false,
+          "modifyContents": false,
+          "copy": false,
+          "modifyAnnotations": false,
+          "fillForms": false,
+          "copyAccessibility": false,
+          "assemble": false,
+          "printHighQuality": false
+        }
+      },
+      "ownerPassword": "test-owner-456",
+      "userPassword": ""
+    },
+    {
+      "filename": "fillable-form.pdf",
+      "path": "tests/fixtures/pdf/generated/fillable-form.pdf",
+      "role": "fillable-form",
+      "pages": 1,
+      "bytes": 6523,
+      "flags": [
+        "acroform",
+        "fillable-form"
+      ],
+      "sha256": "a8a9cd444e155ec9727752af266b887432df8a47048e30879a78180ca87be95d",
+      "verified": {
+        "pdfjsFieldCount": 3,
+        "pdfLibFields": [
+          {
+            "name": "full_name",
+            "type": "PDFTextField"
+          },
+          {
+            "name": "agree_terms",
+            "type": "PDFCheckBox"
+          },
+          {
+            "name": "department",
+            "type": "PDFDropdown"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "xfa-form.pdf",
+      "path": "tests/fixtures/pdf/generated/xfa-form.pdf",
+      "role": "xfa-form",
+      "pages": 1,
+      "bytes": 2380,
+      "flags": [
+        "acroform",
+        "xfa",
+        "warn"
+      ],
+      "sha256": "e3825665f8ee2fb2f2a50761dec9bf462c77db791136c84cf6a8e9dd33f38c17",
+      "verified": {
+        "hasXFA": true,
+        "hasXfaDict": true,
+        "preservedWithOption": true
+      }
+    },
+    {
+      "filename": "with-attachments.pdf",
+      "path": "tests/fixtures/pdf/generated/with-attachments.pdf",
+      "role": "with-attachments",
+      "pages": 1,
+      "bytes": 2723,
+      "flags": [
+        "attachments",
+        "embedded-files"
+      ],
+      "sha256": "545cb23d62b3a1c50b369c15f3e6471bde24f560604a9274207eb7f8c5542c4e",
+      "verified": {
+        "pdfjsAttachments": [
+          "synthetic-notes.csv"
+        ],
+        "pdfLibAttachments": [
+          "synthetic-notes.csv"
+        ]
+      }
+    },
+    {
+      "filename": "damaged-xref.pdf",
+      "path": "tests/fixtures/pdf/generated/damaged-xref.pdf",
+      "role": "damaged-xref",
+      "pages": 2,
+      "bytes": 2429,
+      "flags": [
+        "damaged-xref",
+        "recover"
+      ],
+      "sha256": "a05464949cb2ec4a2e5fcf9eab21babb5249d5298e60785c606346d8441fa055",
+      "verified": {
+        "pdfjsFallbackOpened": true,
+        "extractedPages": 2,
+        "corruptedOffsetShift": 137
+      }
+    },
+    {
+      "filename": "giant-page.pdf",
+      "path": "tests/fixtures/pdf/generated/giant-page.pdf",
+      "role": "giant-page",
+      "pages": 1,
+      "bytes": 2296,
+      "flags": [
+        "giant-page",
+        "vector"
+      ],
+      "sha256": "1799bf1d4db2adde6d8090fcbd1f38af891460968584fcc1ff3bca50daeb4a32",
+      "verified": {
+        "widthPt": 2400,
+        "heightPt": 3600
+      }
+    },
+    {
+      "filename": "tiny-already-small.pdf",
+      "path": "tests/fixtures/pdf/generated/tiny-already-small.pdf",
+      "role": "tiny-already-small",
+      "pages": 1,
+      "bytes": 2648,
+      "flags": [
+        "tiny",
+        "never-larger"
+      ],
+      "sha256": "782f61dcaee9764f14721b68eb986226fe36552cc03387245bdaf0579114d994",
+      "verified": {
+        "inTargetRange2to5KB": true
+      }
+    },
+    {
+      "filename": "zero-byte.pdf",
+      "path": "tests/fixtures/pdf/generated/zero-byte.pdf",
+      "role": "zero-byte",
+      "pages": 0,
+      "bytes": 0,
+      "flags": [
+        "hostile",
+        "empty"
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verified": {
+        "pdfjsError": "InvalidPDFException"
+      }
+    },
+    {
+      "filename": "corrupt-random.pdf",
+      "path": "tests/fixtures/pdf/generated/corrupt-random.pdf",
+      "role": "corrupt-random",
+      "pages": 0,
+      "bytes": 4096,
+      "flags": [
+        "hostile",
+        "corrupt"
+      ],
+      "sha256": "87f2b669180a6e723880001e437f64ae58ba29efa52ace25ec108f56f678a7a0",
+      "verified": {
+        "pdfjsError": "InvalidPDFException"
+      }
+    },
+    {
+      "filename": "non-ascii-नाम-दस्तावेज़.pdf",
+      "path": "tests/fixtures/pdf/generated/non-ascii-नाम-दस्तावेज़.pdf",
+      "role": "non-ascii-filename",
+      "pages": 1,
+      "bytes": 1894,
+      "flags": [
+        "non-ascii-filename",
+        "devanagari-name"
+      ],
+      "sha256": "39520b6a1c807181e940a7742bf9db9d28d15d342cf0cd7e20c275b2beee324b",
+      "verified": {
+        "openedCleanly": true,
+        "hasText": true
+      }
+    },
+    {
+      "filename": "gray-flate.pdf",
+      "path": "tests/fixtures/pdf/generated/gray-flate.pdf",
+      "role": "gray-flate",
+      "pages": 1,
+      "bytes": 68106,
+      "flags": [
+        "device-gray",
+        "flate-decode",
+        "image"
+      ],
+      "sha256": "f8f52cfc3bdf3efaf6422f305860ed6901420c48ed39c593590860bd4b9bbb8b",
+      "verified": {
+        "imageOps": 1,
+        "image": {
+          "ref": "7 0 R",
+          "width": 512,
+          "height": 512,
+          "colorSpace": "/DeviceGray",
+          "bitsPerComponent": 8,
+          "filter": "/FlateDecode",
+          "hasSMask": false
+        }
+      }
+    }
+  ]
+}

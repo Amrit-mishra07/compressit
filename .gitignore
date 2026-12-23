@@ -1,0 +1,14 @@
+dist/
+node_modules/
+tests/fixtures/generated/
+tests/fixtures/pdf/generated/
+public/wasm/gs/
+public/pdfjs/
+playwright-report/
+test-results/
+wasm/*/target/
+dist-ssr/
+.env
+.env.local
+.DS_Store
+*.tsbuildinfo

@@ -1,0 +1,1505 @@
+{
+  "generatedAt": "2026-12-22T12:10:31.820Z",
+  "nodeVersion": "v26.7.0",
+  "platform": "linux-x64",
+  "memory": {
+    "peakRssMB": 2615.7,
+    "peakArrayBuffersMB": 486.7,
+    "finalRssMB": 2496.4,
+    "finalHeapUsedMB": 10.9
+  },
+  "jointVsBaseline": [
+    {
+      "id": "photo-12mp-20kb",
+      "filename": "photo-12mp.jpg",
+      "format": "jpeg",
+      "contentClass": "photo",
+      "originalBytes": 1888782,
+      "sourceDims": "4000x3000",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 20000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 76824,
+        "dims": "4000x3000",
+        "quality": 1,
+        "meetsRule": false,
+        "ssim2": -27.7,
+        "inkOverlap": null,
+        "elapsedMs": 1269.6
+      },
+      "joint": {
+        "bytes": 18759,
+        "dims": "436x327",
+        "quality": 86,
+        "chroma": "4:2:0",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "joint",
+        "meetsRule": true,
+        "ssim2": 57.99,
+        "inkOverlap": null,
+        "evaluations": 13,
+        "timedOut": true,
+        "elapsedMs": 3322.8
+      },
+      "ssim2Delta": 85.69,
+      "rssMB": 794.8
+    },
+    {
+      "id": "photo-12mp-50kb",
+      "filename": "photo-12mp.jpg",
+      "format": "jpeg",
+      "contentClass": "photo",
+      "originalBytes": 1888782,
+      "sourceDims": "4000x3000",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 50000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 76824,
+        "dims": "4000x3000",
+        "quality": 1,
+        "meetsRule": false,
+        "ssim2": -27.7,
+        "inkOverlap": null,
+        "elapsedMs": 1181.2
+      },
+      "joint": {
+        "bytes": 45002,
+        "dims": "1001x750",
+        "quality": 75,
+        "chroma": "4:2:0",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "joint",
+        "meetsRule": true,
+        "ssim2": 71.3,
+        "inkOverlap": null,
+        "evaluations": 13,
+        "timedOut": true,
+        "elapsedMs": 3572.4
+      },
+      "ssim2Delta": 99,
+      "rssMB": 818.8
+    },
+    {
+      "id": "photo-12mp-100kb",
+      "filename": "photo-12mp.jpg",
+      "format": "jpeg",
+      "contentClass": "photo",
+      "originalBytes": 1888782,
+      "sourceDims": "4000x3000",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 100000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 98651,
+        "dims": "4000x3000",
+        "quality": 10,
+        "meetsRule": true,
+        "ssim2": 23.3,
+        "inkOverlap": null,
+        "elapsedMs": 2769.9
+      },
+      "joint": {
+        "bytes": 92802,
+        "dims": "1415x1061",
+        "quality": 80,
+        "chroma": "4:2:0",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "joint",
+        "meetsRule": true,
+        "ssim2": 78.28,
+        "inkOverlap": null,
+        "evaluations": 12,
+        "timedOut": true,
+        "elapsedMs": 4888.7
+      },
+      "ssim2Delta": 54.98,
+      "rssMB": 869.5
+    },
+    {
+      "id": "photo-12mp-200kb",
+      "filename": "photo-12mp.jpg",
+      "format": "jpeg",
+      "contentClass": "photo",
+      "originalBytes": 1888782,
+      "sourceDims": "4000x3000",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 200000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 195868,
+        "dims": "4000x3000",
+        "quality": 30,
+        "meetsRule": true,
+        "ssim2": 71.84,
+        "inkOverlap": null,
+        "elapsedMs": 3464
+      },
+      "joint": {
+        "bytes": 184091,
+        "dims": "1600x1200",
+        "quality": 90,
+        "chroma": "4:2:0",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "joint",
+        "meetsRule": true,
+        "ssim2": 86.84,
+        "inkOverlap": null,
+        "evaluations": 17,
+        "timedOut": true,
+        "elapsedMs": 6147.6
+      },
+      "ssim2Delta": 15,
+      "rssMB": 831.2
+    },
+    {
+      "id": "photo-48mp-100kb",
+      "filename": "photo-48mp.jpg",
+      "format": "jpeg",
+      "contentClass": "photo",
+      "originalBytes": 5390540,
+      "sourceDims": "8000x6000",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 100000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 295951,
+        "dims": "8000x6000",
+        "quality": 1,
+        "meetsRule": false,
+        "ssim2": -24.14,
+        "inkOverlap": null,
+        "elapsedMs": 3101.8
+      },
+      "joint": {
+        "bytes": 89845,
+        "dims": "1415x1061",
+        "quality": 84,
+        "chroma": "4:2:0",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "joint",
+        "meetsRule": true,
+        "ssim2": 82.56,
+        "inkOverlap": null,
+        "evaluations": 7,
+        "timedOut": true,
+        "elapsedMs": 5737
+      },
+      "ssim2Delta": 106.7,
+      "rssMB": 2615.7
+    },
+    {
+      "id": "photo-48mp-200kb",
+      "filename": "photo-48mp.jpg",
+      "format": "jpeg",
+      "contentClass": "photo",
+      "originalBytes": 5390540,
+      "sourceDims": "8000x6000",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 200000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 295951,
+        "dims": "8000x6000",
+        "quality": 1,
+        "meetsRule": false,
+        "ssim2": -24.14,
+        "inkOverlap": null,
+        "elapsedMs": 2965.1
+      },
+      "joint": {
+        "bytes": 185897,
+        "dims": "1600x1200",
+        "quality": 93,
+        "chroma": "4:2:0",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "joint",
+        "meetsRule": true,
+        "ssim2": 90.51,
+        "inkOverlap": null,
+        "evaluations": 7,
+        "timedOut": true,
+        "elapsedMs": 6186.5
+      },
+      "ssim2Delta": 114.66,
+      "rssMB": 2431.1
+    },
+    {
+      "id": "marksheet-50kb",
+      "filename": "marksheet-scan.png",
+      "format": "jpeg",
+      "contentClass": "document",
+      "originalBytes": 2445358,
+      "sourceDims": "1200x1600",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 50000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 49536,
+        "dims": "1200x1600",
+        "quality": 15,
+        "meetsRule": true,
+        "ssim2": 44.9,
+        "inkOverlap": 0.957,
+        "elapsedMs": 889.9
+      },
+      "joint": {
+        "bytes": 47428,
+        "dims": "1200x1600",
+        "quality": 17,
+        "chroma": "4:4:4",
+        "grayscale": true,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "joint",
+        "meetsRule": true,
+        "ssim2": 45.4,
+        "inkOverlap": 0.96,
+        "evaluations": 24,
+        "timedOut": true,
+        "elapsedMs": 3290
+      },
+      "ssim2Delta": 0.5,
+      "rssMB": 2430.6
+    },
+    {
+      "id": "marksheet-100kb",
+      "filename": "marksheet-scan.png",
+      "format": "jpeg",
+      "contentClass": "document",
+      "originalBytes": 2445358,
+      "sourceDims": "1200x1600",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 100000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 91959,
+        "dims": "1200x1600",
+        "quality": 49,
+        "meetsRule": true,
+        "ssim2": 66.85,
+        "inkOverlap": 0.98,
+        "elapsedMs": 1009.7
+      },
+      "joint": {
+        "bytes": 88194,
+        "dims": "1200x1600",
+        "quality": 54,
+        "chroma": "4:4:4",
+        "grayscale": true,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "joint",
+        "meetsRule": true,
+        "ssim2": 69.45,
+        "inkOverlap": 0.981,
+        "evaluations": 24,
+        "timedOut": true,
+        "elapsedMs": 3344.3
+      },
+      "ssim2Delta": 2.6,
+      "rssMB": 2426.4
+    },
+    {
+      "id": "marksheet-200kb",
+      "filename": "marksheet-scan.png",
+      "format": "jpeg",
+      "contentClass": "document",
+      "originalBytes": 2445358,
+      "sourceDims": "1200x1600",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 200000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 184184,
+        "dims": "1200x1600",
+        "quality": 84,
+        "meetsRule": true,
+        "ssim2": 81.1,
+        "inkOverlap": 0.991,
+        "elapsedMs": 1180.7
+      },
+      "joint": {
+        "bytes": 184184,
+        "dims": "1200x1600",
+        "quality": 84,
+        "chroma": "4:2:0",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "baseline",
+        "meetsRule": true,
+        "ssim2": 81.1,
+        "inkOverlap": 0.991,
+        "evaluations": 21,
+        "timedOut": true,
+        "elapsedMs": 3122.1
+      },
+      "ssim2Delta": 0,
+      "rssMB": 2412.6
+    },
+    {
+      "id": "screenshot-50kb",
+      "filename": "screenshot-ui.png",
+      "format": "png",
+      "contentClass": "screenshot",
+      "originalBytes": 60934,
+      "sourceDims": "1280x800",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 50000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 49223,
+        "dims": "1280x800",
+        "quality": 100,
+        "meetsRule": true,
+        "ssim2": 100,
+        "inkOverlap": 1,
+        "elapsedMs": 1132.5
+      },
+      "joint": {
+        "bytes": 49223,
+        "dims": "1280x800",
+        "quality": 100,
+        "chroma": null,
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "baseline",
+        "meetsRule": true,
+        "ssim2": 100,
+        "inkOverlap": 1,
+        "evaluations": 2,
+        "timedOut": false,
+        "elapsedMs": 1639.8
+      },
+      "ssim2Delta": 0,
+      "rssMB": 2432.5
+    },
+    {
+      "id": "screenshot-100kb",
+      "filename": "screenshot-ui.png",
+      "format": "png",
+      "contentClass": "screenshot",
+      "originalBytes": 60934,
+      "sourceDims": "1280x800",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 100000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 49223,
+        "dims": "1280x800",
+        "quality": 100,
+        "meetsRule": true,
+        "ssim2": 100,
+        "inkOverlap": 1,
+        "elapsedMs": 813.8
+      },
+      "joint": {
+        "bytes": 49223,
+        "dims": "1280x800",
+        "quality": 100,
+        "chroma": null,
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "baseline",
+        "meetsRule": true,
+        "ssim2": 100,
+        "inkOverlap": 1,
+        "evaluations": 2,
+        "timedOut": false,
+        "elapsedMs": 1541.4
+      },
+      "ssim2Delta": 0,
+      "rssMB": 2432.3
+    },
+    {
+      "id": "photo-gps-20-50kb-200x230",
+      "filename": "photo-gps-meta.jpg",
+      "format": "jpeg",
+      "contentClass": "photo",
+      "originalBytes": 106310,
+      "sourceDims": "800x600",
+      "rule": {
+        "minBytes": 20480,
+        "maxBytes": 50000,
+        "fixedDimensions": "200x230"
+      },
+      "baseline": {
+        "bytes": 32647,
+        "dims": "200x230",
+        "quality": 100,
+        "meetsRule": true,
+        "ssim2": 88.38,
+        "inkOverlap": null,
+        "elapsedMs": 65.9
+      },
+      "joint": {
+        "bytes": 32647,
+        "dims": "200x230",
+        "quality": 100,
+        "chroma": "4:2:0",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "baseline",
+        "meetsRule": true,
+        "ssim2": 88.38,
+        "inkOverlap": null,
+        "evaluations": 2,
+        "timedOut": false,
+        "elapsedMs": 100.1
+      },
+      "ssim2Delta": 0,
+      "rssMB": 2432.3
+    },
+    {
+      "id": "small-clean-sig-10-20kb-140x60",
+      "filename": "small-clean-sig.png",
+      "format": "jpeg",
+      "contentClass": "signature",
+      "originalBytes": 1897,
+      "sourceDims": "420x180",
+      "rule": {
+        "minBytes": 10240,
+        "maxBytes": 20000,
+        "fixedDimensions": "140x60"
+      },
+      "baseline": {
+        "bytes": 3200,
+        "dims": "140x60",
+        "quality": 100,
+        "meetsRule": false,
+        "ssim2": 95.11,
+        "inkOverlap": 1,
+        "elapsedMs": 10.4
+      },
+      "joint": {
+        "bytes": 10240,
+        "dims": "140x60",
+        "quality": 100,
+        "chroma": "4:4:4",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 6657,
+        "label": "joint",
+        "meetsRule": true,
+        "ssim2": 96.56,
+        "inkOverlap": 1,
+        "evaluations": 8,
+        "timedOut": false,
+        "elapsedMs": 41.4
+      },
+      "ssim2Delta": 1.45,
+      "rssMB": 2403.3
+    },
+    {
+      "id": "signature-shadowed-10-20kb-140x60",
+      "filename": "signature-shadowed.jpg",
+      "format": "jpeg",
+      "contentClass": "signature",
+      "originalBytes": 30983,
+      "sourceDims": "600x240",
+      "rule": {
+        "minBytes": 10240,
+        "maxBytes": 20000,
+        "fixedDimensions": "140x60"
+      },
+      "baseline": {
+        "bytes": 5959,
+        "dims": "140x60",
+        "quality": 100,
+        "meetsRule": false,
+        "ssim2": 90.84,
+        "inkOverlap": 1,
+        "elapsedMs": 12.7
+      },
+      "joint": {
+        "bytes": 10240,
+        "dims": "140x60",
+        "quality": 100,
+        "chroma": "4:4:4",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 3669,
+        "label": "joint",
+        "meetsRule": true,
+        "ssim2": 95.79,
+        "inkOverlap": 0.998,
+        "evaluations": 4,
+        "timedOut": false,
+        "elapsedMs": 29.5
+      },
+      "ssim2Delta": 4.95,
+      "rssMB": 2403.3
+    },
+    {
+      "id": "thumb-impression-20-50kb-240x240",
+      "filename": "thumb-impression.jpg",
+      "format": "jpeg",
+      "contentClass": "document",
+      "originalBytes": 59159,
+      "sourceDims": "480x480",
+      "rule": {
+        "minBytes": 20480,
+        "maxBytes": 50000,
+        "fixedDimensions": "240x240"
+      },
+      "baseline": {
+        "bytes": 36874,
+        "dims": "240x240",
+        "quality": 100,
+        "meetsRule": true,
+        "ssim2": 92.03,
+        "inkOverlap": 0.995,
+        "elapsedMs": 67.9
+      },
+      "joint": {
+        "bytes": 36874,
+        "dims": "240x240",
+        "quality": 100,
+        "chroma": "4:2:0",
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "baseline",
+        "meetsRule": true,
+        "ssim2": 92.03,
+        "inkOverlap": 0.995,
+        "evaluations": 4,
+        "timedOut": false,
+        "elapsedMs": 150.4
+      },
+      "ssim2Delta": 0,
+      "rssMB": 2403.3
+    },
+    {
+      "id": "flat-graphic-50kb",
+      "filename": "flat-graphic.png",
+      "format": "png",
+      "contentClass": "flat-graphic",
+      "originalBytes": 12589,
+      "sourceDims": "600x400",
+      "rule": {
+        "minBytes": 0,
+        "maxBytes": 50000,
+        "fixedDimensions": null
+      },
+      "baseline": {
+        "bytes": 10313,
+        "dims": "600x400",
+        "quality": 100,
+        "meetsRule": true,
+        "ssim2": 100,
+        "inkOverlap": 1,
+        "elapsedMs": 353.4
+      },
+      "joint": {
+        "bytes": 10313,
+        "dims": "600x400",
+        "quality": 100,
+        "chroma": null,
+        "grayscale": false,
+        "quantizer": null,
+        "paddedComBytes": 0,
+        "label": "baseline",
+        "meetsRule": true,
+        "ssim2": 100,
+        "inkOverlap": 1,
+        "evaluations": 2,
+        "timedOut": false,
+        "elapsedMs": 704.5
+      },
+      "ssim2Delta": 0,
+      "rssMB": 2405.6
+    }
+  ],
+  "quantizerBench": {
+    "summary": {
+      "totalPairs": 20,
+      "opaquePairs": 15,
+      "quantetteRawSizeWins": 15,
+      "upngRawSizeWins": 5,
+      "quantetteOxipngSizeWins": 16,
+      "upngOxipngSizeWins": 4,
+      "quantetteQualityWins": 14,
+      "upngQualityWins": 5,
+      "qualityTies": 1,
+      "opaqueQuantetteOxipngSizeWins": 11,
+      "opaqueUpngOxipngSizeWins": 4,
+      "opaqueQuantetteQualityWins": 14,
+      "opaqueUpngQualityWins": 0,
+      "opaqueQualityTies": 1,
+      "opaqueMeanOxipngBytesRatioQuantetteOverUpng": 0.979,
+      "opaqueMeanSsim2DeltaQuantetteMinusUpng": 0.9,
+      "meanRawBytesRatioQuantetteOverUpng": 0.872,
+      "meanOxipngBytesRatioQuantetteOverUpng": 0.866,
+      "meanSsim2DeltaQuantetteMinusUpng": -27.82,
+      "meanQuantMsUpng": 156.4,
+      "meanQuantMsQuantette": 110.3
+    },
+    "rows": [
+      {
+        "filename": "flat-graphic.png",
+        "colors": 16,
+        "originalBytes": 12589,
+        "upng": {
+          "paletteSize": 16,
+          "rawBytes": 3630,
+          "oxipngBytes": 2829,
+          "ssim2": 88.87,
+          "quantMs": 39.1,
+          "oxipngMs": 70.7
+        },
+        "quantette": {
+          "paletteSize": 16,
+          "rawBytes": 3590,
+          "oxipngBytes": 2836,
+          "ssim2": 89.53,
+          "quantMs": 42.6,
+          "oxipngMs": 69.3
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "upng",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "flat-graphic.png",
+        "colors": 32,
+        "originalBytes": 12589,
+        "upng": {
+          "paletteSize": 32,
+          "rawBytes": 4848,
+          "oxipngBytes": 3582,
+          "ssim2": 92.06,
+          "quantMs": 41.8,
+          "oxipngMs": 78.8
+        },
+        "quantette": {
+          "paletteSize": 32,
+          "rawBytes": 4629,
+          "oxipngBytes": 3384,
+          "ssim2": 94.1,
+          "quantMs": 38.4,
+          "oxipngMs": 78.2
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "flat-graphic.png",
+        "colors": 64,
+        "originalBytes": 12589,
+        "upng": {
+          "paletteSize": 64,
+          "rawBytes": 5546,
+          "oxipngBytes": 4136,
+          "ssim2": 95.57,
+          "quantMs": 24.6,
+          "oxipngMs": 80.1
+        },
+        "quantette": {
+          "paletteSize": 64,
+          "rawBytes": 5357,
+          "oxipngBytes": 3998,
+          "ssim2": 96.33,
+          "quantMs": 54.6,
+          "oxipngMs": 80
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "flat-graphic.png",
+        "colors": 128,
+        "originalBytes": 12589,
+        "upng": {
+          "paletteSize": 128,
+          "rawBytes": 6347,
+          "oxipngBytes": 4755,
+          "ssim2": 97.42,
+          "quantMs": 27.8,
+          "oxipngMs": 80.9
+        },
+        "quantette": {
+          "paletteSize": 128,
+          "rawBytes": 6137,
+          "oxipngBytes": 4696,
+          "ssim2": 97.47,
+          "quantMs": 67.4,
+          "oxipngMs": 79.2
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "flat-graphic.png",
+        "colors": 256,
+        "originalBytes": 12589,
+        "upng": {
+          "paletteSize": 180,
+          "rawBytes": 6746,
+          "oxipngBytes": 5061,
+          "ssim2": 97.7,
+          "quantMs": 26.3,
+          "oxipngMs": 81
+        },
+        "quantette": {
+          "paletteSize": 256,
+          "rawBytes": 6927,
+          "oxipngBytes": 5434,
+          "ssim2": 97.97,
+          "quantMs": 116.1,
+          "oxipngMs": 80.3
+        },
+        "rawBytesWinner": "upng",
+        "oxipngBytesWinner": "upng",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "screenshot-ui.png",
+        "colors": 16,
+        "originalBytes": 60934,
+        "upng": {
+          "paletteSize": 16,
+          "rawBytes": 17527,
+          "oxipngBytes": 16212,
+          "ssim2": 83.65,
+          "quantMs": 75.9,
+          "oxipngMs": 239
+        },
+        "quantette": {
+          "paletteSize": 16,
+          "rawBytes": 17213,
+          "oxipngBytes": 16046,
+          "ssim2": 87.19,
+          "quantMs": 66.7,
+          "oxipngMs": 236.6
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "screenshot-ui.png",
+        "colors": 32,
+        "originalBytes": 60934,
+        "upng": {
+          "paletteSize": 32,
+          "rawBytes": 22097,
+          "oxipngBytes": 18951,
+          "ssim2": 91.94,
+          "quantMs": 85,
+          "oxipngMs": 273.6
+        },
+        "quantette": {
+          "paletteSize": 32,
+          "rawBytes": 22416,
+          "oxipngBytes": 18769,
+          "ssim2": 93.07,
+          "quantMs": 79.8,
+          "oxipngMs": 275.8
+        },
+        "rawBytesWinner": "upng",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "screenshot-ui.png",
+        "colors": 64,
+        "originalBytes": 60934,
+        "upng": {
+          "paletteSize": 64,
+          "rawBytes": 23645,
+          "oxipngBytes": 20762,
+          "ssim2": 95.04,
+          "quantMs": 79.2,
+          "oxipngMs": 272.2
+        },
+        "quantette": {
+          "paletteSize": 64,
+          "rawBytes": 24200,
+          "oxipngBytes": 20863,
+          "ssim2": 95.91,
+          "quantMs": 84.9,
+          "oxipngMs": 267.6
+        },
+        "rawBytesWinner": "upng",
+        "oxipngBytesWinner": "upng",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "screenshot-ui.png",
+        "colors": 128,
+        "originalBytes": 60934,
+        "upng": {
+          "paletteSize": 128,
+          "rawBytes": 25762,
+          "oxipngBytes": 22738,
+          "ssim2": 96.39,
+          "quantMs": 82.7,
+          "oxipngMs": 273.4
+        },
+        "quantette": {
+          "paletteSize": 128,
+          "rawBytes": 26206,
+          "oxipngBytes": 23855,
+          "ssim2": 96.55,
+          "quantMs": 112.5,
+          "oxipngMs": 228.1
+        },
+        "rawBytesWinner": "upng",
+        "oxipngBytesWinner": "upng",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "screenshot-ui.png",
+        "colors": 256,
+        "originalBytes": 60934,
+        "upng": {
+          "paletteSize": 256,
+          "rawBytes": 28297,
+          "oxipngBytes": 25906,
+          "ssim2": 96.84,
+          "quantMs": 91.7,
+          "oxipngMs": 235.5
+        },
+        "quantette": {
+          "paletteSize": 256,
+          "rawBytes": 28289,
+          "oxipngBytes": 25840,
+          "ssim2": 96.79,
+          "quantMs": 152.1,
+          "oxipngMs": 234.1
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "tie"
+      },
+      {
+        "filename": "transparent-logo.png",
+        "colors": 16,
+        "originalBytes": 71552,
+        "upng": {
+          "paletteSize": 16,
+          "rawBytes": 7193,
+          "oxipngBytes": 5682,
+          "ssim2": 65.53,
+          "quantMs": 20.1,
+          "oxipngMs": 128.8
+        },
+        "quantette": {
+          "paletteSize": 16,
+          "rawBytes": 4698,
+          "oxipngBytes": 3883,
+          "ssim2": -27.7,
+          "quantMs": 26.7,
+          "oxipngMs": 83.5
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "upng"
+      },
+      {
+        "filename": "transparent-logo.png",
+        "colors": 32,
+        "originalBytes": 71552,
+        "upng": {
+          "paletteSize": 31,
+          "rawBytes": 9451,
+          "oxipngBytes": 8109,
+          "ssim2": 85.36,
+          "quantMs": 23.7,
+          "oxipngMs": 126
+        },
+        "quantette": {
+          "paletteSize": 32,
+          "rawBytes": 5997,
+          "oxipngBytes": 4725,
+          "ssim2": -27.61,
+          "quantMs": 22.4,
+          "oxipngMs": 90.7
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "upng"
+      },
+      {
+        "filename": "transparent-logo.png",
+        "colors": 64,
+        "originalBytes": 71552,
+        "upng": {
+          "paletteSize": 63,
+          "rawBytes": 12364,
+          "oxipngBytes": 10652,
+          "ssim2": 91.33,
+          "quantMs": 26,
+          "oxipngMs": 123.7
+        },
+        "quantette": {
+          "paletteSize": 64,
+          "rawBytes": 7268,
+          "oxipngBytes": 5886,
+          "ssim2": -27.67,
+          "quantMs": 19.8,
+          "oxipngMs": 90.2
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "upng"
+      },
+      {
+        "filename": "transparent-logo.png",
+        "colors": 128,
+        "originalBytes": 71552,
+        "upng": {
+          "paletteSize": 127,
+          "rawBytes": 16990,
+          "oxipngBytes": 14996,
+          "ssim2": 94.22,
+          "quantMs": 28.5,
+          "oxipngMs": 121.3
+        },
+        "quantette": {
+          "paletteSize": 128,
+          "rawBytes": 8526,
+          "oxipngBytes": 6976,
+          "ssim2": -27.67,
+          "quantMs": 27.8,
+          "oxipngMs": 86.9
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "upng"
+      },
+      {
+        "filename": "transparent-logo.png",
+        "colors": 256,
+        "originalBytes": 71552,
+        "upng": {
+          "paletteSize": 255,
+          "rawBytes": 25207,
+          "oxipngBytes": 22820,
+          "ssim2": 95.16,
+          "quantMs": 31,
+          "oxipngMs": 114.3
+        },
+        "quantette": {
+          "paletteSize": 256,
+          "rawBytes": 9666,
+          "oxipngBytes": 8113,
+          "ssim2": -27.68,
+          "quantMs": 42,
+          "oxipngMs": 90.1
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "upng"
+      },
+      {
+        "filename": "marksheet-scan.png",
+        "colors": 16,
+        "originalBytes": 2445358,
+        "upng": {
+          "paletteSize": 16,
+          "rawBytes": 405859,
+          "oxipngBytes": 376445,
+          "ssim2": 80.38,
+          "quantMs": 348.2,
+          "oxipngMs": 899.9
+        },
+        "quantette": {
+          "paletteSize": 16,
+          "rawBytes": 375153,
+          "oxipngBytes": 342990,
+          "ssim2": 83.11,
+          "quantMs": 179.7,
+          "oxipngMs": 937.3
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "marksheet-scan.png",
+        "colors": 32,
+        "originalBytes": 2445358,
+        "upng": {
+          "paletteSize": 32,
+          "rawBytes": 609635,
+          "oxipngBytes": 553132,
+          "ssim2": 88.47,
+          "quantMs": 584.9,
+          "oxipngMs": 1325
+        },
+        "quantette": {
+          "paletteSize": 32,
+          "rawBytes": 601020,
+          "oxipngBytes": 536054,
+          "ssim2": 88.7,
+          "quantMs": 331.6,
+          "oxipngMs": 1316
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "marksheet-scan.png",
+        "colors": 64,
+        "originalBytes": 2445358,
+        "upng": {
+          "paletteSize": 64,
+          "rawBytes": 870417,
+          "oxipngBytes": 818862,
+          "ssim2": 91.05,
+          "quantMs": 580.2,
+          "oxipngMs": 884.6
+        },
+        "quantette": {
+          "paletteSize": 64,
+          "rawBytes": 880079,
+          "oxipngBytes": 817347,
+          "ssim2": 91.49,
+          "quantMs": 253.3,
+          "oxipngMs": 859.4
+        },
+        "rawBytesWinner": "upng",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "marksheet-scan.png",
+        "colors": 128,
+        "originalBytes": 2445358,
+        "upng": {
+          "paletteSize": 128,
+          "rawBytes": 1094999,
+          "oxipngBytes": 1038463,
+          "ssim2": 93.04,
+          "quantMs": 456,
+          "oxipngMs": 605.5
+        },
+        "quantette": {
+          "paletteSize": 128,
+          "rawBytes": 1040892,
+          "oxipngBytes": 978175,
+          "ssim2": 93.49,
+          "quantMs": 227.6,
+          "oxipngMs": 673.7
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "quantette"
+      },
+      {
+        "filename": "marksheet-scan.png",
+        "colors": 256,
+        "originalBytes": 2445358,
+        "upng": {
+          "paletteSize": 256,
+          "rawBytes": 1311480,
+          "oxipngBytes": 1248771,
+          "ssim2": 94.31,
+          "quantMs": 455,
+          "oxipngMs": 524
+        },
+        "quantette": {
+          "paletteSize": 256,
+          "rawBytes": 1133977,
+          "oxipngBytes": 1068170,
+          "ssim2": 94.59,
+          "quantMs": 260.4,
+          "oxipngMs": 590.4
+        },
+        "rawBytesWinner": "quantette",
+        "oxipngBytesWinner": "quantette",
+        "ssim2Winner": "quantette"
+      }
+    ]
+  },
+  "presetCalibration": {
+    "thresholds": {
+      "smallest": 50,
+      "balanced": 70,
+      "sharpest": 85
+    },
+    "rows": [
+      {
+        "filename": "photo-gps-meta.jpg",
+        "format": "jpeg",
+        "contentClass": "photo",
+        "preset": "smallest",
+        "targetFloor": 50,
+        "originalBytes": 106310,
+        "outputBytes": 21877,
+        "ratioPct": 20.6,
+        "quality": 44,
+        "quantizer": null,
+        "ssim2": 51.4,
+        "inkOverlap": null,
+        "qualityBand": "visibly-softer",
+        "elapsedMs": 1139.6
+      },
+      {
+        "filename": "photo-gps-meta.jpg",
+        "format": "jpeg",
+        "contentClass": "photo",
+        "preset": "balanced",
+        "targetFloor": 70,
+        "originalBytes": 106310,
+        "outputBytes": 50054,
+        "ratioPct": 47.1,
+        "quality": 78,
+        "quantizer": null,
+        "ssim2": 70.12,
+        "inkOverlap": null,
+        "qualityBand": "very-close",
+        "elapsedMs": 1416.7
+      },
+      {
+        "filename": "photo-gps-meta.jpg",
+        "format": "jpeg",
+        "contentClass": "photo",
+        "preset": "sharpest",
+        "targetFloor": 85,
+        "originalBytes": 106310,
+        "outputBytes": 98650,
+        "ratioPct": 92.8,
+        "quality": 90,
+        "quantizer": null,
+        "ssim2": 85.17,
+        "inkOverlap": null,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 1491.7
+      },
+      {
+        "filename": "photo-12mp.jpg",
+        "format": "jpeg",
+        "contentClass": "photo",
+        "preset": "smallest",
+        "targetFloor": 50,
+        "originalBytes": 1888782,
+        "outputBytes": 140503,
+        "ratioPct": 7.4,
+        "quality": 20,
+        "quantizer": null,
+        "ssim2": 58.74,
+        "inkOverlap": null,
+        "qualityBand": "visibly-softer",
+        "elapsedMs": 5696.8
+      },
+      {
+        "filename": "photo-12mp.jpg",
+        "format": "jpeg",
+        "contentClass": "photo",
+        "preset": "balanced",
+        "targetFloor": 70,
+        "originalBytes": 1888782,
+        "outputBytes": 195868,
+        "ratioPct": 10.4,
+        "quality": 30,
+        "quantizer": null,
+        "ssim2": 71.84,
+        "inkOverlap": null,
+        "qualityBand": "very-close",
+        "elapsedMs": 5949.7
+      },
+      {
+        "filename": "photo-12mp.jpg",
+        "format": "jpeg",
+        "contentClass": "photo",
+        "preset": "sharpest",
+        "targetFloor": 85,
+        "originalBytes": 1888782,
+        "outputBytes": 650784,
+        "ratioPct": 34.5,
+        "quality": 71,
+        "quantizer": null,
+        "ssim2": 87.13,
+        "inkOverlap": null,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 5204.7
+      },
+      {
+        "filename": "marksheet-scan.png",
+        "format": "jpeg",
+        "contentClass": "document",
+        "preset": "smallest",
+        "targetFloor": 50,
+        "originalBytes": 2445358,
+        "outputBytes": 52282,
+        "ratioPct": 2.1,
+        "quality": 20,
+        "quantizer": null,
+        "ssim2": 53.97,
+        "inkOverlap": 0.964,
+        "qualityBand": "visibly-softer",
+        "elapsedMs": 3438.1
+      },
+      {
+        "filename": "marksheet-scan.png",
+        "format": "jpeg",
+        "contentClass": "document",
+        "preset": "balanced",
+        "targetFloor": 70,
+        "originalBytes": 2445358,
+        "outputBytes": 93293,
+        "ratioPct": 3.8,
+        "quality": 58,
+        "quantizer": null,
+        "ssim2": 70.26,
+        "inkOverlap": 0.983,
+        "qualityBand": "very-close",
+        "elapsedMs": 4320.5
+      },
+      {
+        "filename": "marksheet-scan.png",
+        "format": "jpeg",
+        "contentClass": "document",
+        "preset": "sharpest",
+        "targetFloor": 85,
+        "originalBytes": 2445358,
+        "outputBytes": 312741,
+        "ratioPct": 12.8,
+        "quality": 90,
+        "quantizer": null,
+        "ssim2": 86.09,
+        "inkOverlap": 0.993,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 3833.8
+      },
+      {
+        "filename": "screenshot-ui.png",
+        "format": "png",
+        "contentClass": "screenshot",
+        "preset": "smallest",
+        "targetFloor": 50,
+        "originalBytes": 60934,
+        "outputBytes": 15036,
+        "ratioPct": 24.7,
+        "quality": 38,
+        "quantizer": "quantette",
+        "ssim2": 68.67,
+        "inkOverlap": 0.984,
+        "qualityBand": "very-close",
+        "elapsedMs": 3016.6
+      },
+      {
+        "filename": "screenshot-ui.png",
+        "format": "png",
+        "contentClass": "screenshot",
+        "preset": "balanced",
+        "targetFloor": 70,
+        "originalBytes": 60934,
+        "outputBytes": 17213,
+        "ratioPct": 28.2,
+        "quality": 50,
+        "quantizer": "quantette",
+        "ssim2": 87.19,
+        "inkOverlap": 0.978,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 3163
+      },
+      {
+        "filename": "screenshot-ui.png",
+        "format": "png",
+        "contentClass": "screenshot",
+        "preset": "sharpest",
+        "targetFloor": 85,
+        "originalBytes": 60934,
+        "outputBytes": 17213,
+        "ratioPct": 28.2,
+        "quality": 50,
+        "quantizer": "quantette",
+        "ssim2": 87.19,
+        "inkOverlap": 0.978,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 2287.9
+      },
+      {
+        "filename": "flat-graphic.png",
+        "format": "png",
+        "contentClass": "flat-graphic",
+        "preset": "smallest",
+        "targetFloor": 50,
+        "originalBytes": 12589,
+        "outputBytes": 3070,
+        "ratioPct": 24.4,
+        "quality": 38,
+        "quantizer": "quantette",
+        "ssim2": 85.86,
+        "inkOverlap": 0.999,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 1799.4
+      },
+      {
+        "filename": "flat-graphic.png",
+        "format": "png",
+        "contentClass": "flat-graphic",
+        "preset": "balanced",
+        "targetFloor": 70,
+        "originalBytes": 12589,
+        "outputBytes": 3070,
+        "ratioPct": 24.4,
+        "quality": 38,
+        "quantizer": "quantette",
+        "ssim2": 85.86,
+        "inkOverlap": 0.999,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 1776.8
+      },
+      {
+        "filename": "flat-graphic.png",
+        "format": "png",
+        "contentClass": "flat-graphic",
+        "preset": "sharpest",
+        "targetFloor": 85,
+        "originalBytes": 12589,
+        "outputBytes": 3070,
+        "ratioPct": 24.4,
+        "quality": 38,
+        "quantizer": "quantette",
+        "ssim2": 85.86,
+        "inkOverlap": 0.999,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 1074.5
+      },
+      {
+        "filename": "signature-shadowed.jpg",
+        "format": "jpeg",
+        "contentClass": "signature",
+        "preset": "smallest",
+        "targetFloor": 50,
+        "originalBytes": 30983,
+        "outputBytes": 26177,
+        "ratioPct": 84.5,
+        "quality": 88,
+        "quantizer": null,
+        "ssim2": 83.94,
+        "inkOverlap": 0.928,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 593.8
+      },
+      {
+        "filename": "signature-shadowed.jpg",
+        "format": "jpeg",
+        "contentClass": "signature",
+        "preset": "balanced",
+        "targetFloor": 70,
+        "originalBytes": 30983,
+        "outputBytes": 25138,
+        "ratioPct": 81.1,
+        "quality": 87,
+        "quantizer": null,
+        "ssim2": 82.78,
+        "inkOverlap": 0.92,
+        "qualityBand": "very-close",
+        "elapsedMs": 483.1
+      },
+      {
+        "filename": "signature-shadowed.jpg",
+        "format": "jpeg",
+        "contentClass": "signature",
+        "preset": "sharpest",
+        "targetFloor": 85,
+        "originalBytes": 30983,
+        "outputBytes": 29058,
+        "ratioPct": 93.8,
+        "quality": 90,
+        "quantizer": null,
+        "ssim2": 86.28,
+        "inkOverlap": 0.943,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 718.4
+      },
+      {
+        "filename": "thumb-impression.jpg",
+        "format": "jpeg",
+        "contentClass": "document",
+        "preset": "smallest",
+        "targetFloor": 50,
+        "originalBytes": 59159,
+        "outputBytes": 11712,
+        "ratioPct": 19.8,
+        "quality": 23,
+        "quantizer": null,
+        "ssim2": 57.89,
+        "inkOverlap": 0.918,
+        "qualityBand": "visibly-softer",
+        "elapsedMs": 1163.7
+      },
+      {
+        "filename": "thumb-impression.jpg",
+        "format": "jpeg",
+        "contentClass": "document",
+        "preset": "balanced",
+        "targetFloor": 70,
+        "originalBytes": 59159,
+        "outputBytes": 21136,
+        "ratioPct": 35.7,
+        "quality": 56,
+        "quantizer": null,
+        "ssim2": 71.37,
+        "inkOverlap": 0.94,
+        "qualityBand": "very-close",
+        "elapsedMs": 1425.1
+      },
+      {
+        "filename": "thumb-impression.jpg",
+        "format": "jpeg",
+        "contentClass": "document",
+        "preset": "sharpest",
+        "targetFloor": 85,
+        "originalBytes": 59159,
+        "outputBytes": 61984,
+        "ratioPct": 104.8,
+        "quality": 90,
+        "quantizer": null,
+        "ssim2": 86.17,
+        "inkOverlap": 0.975,
+        "qualityBand": "looks-identical",
+        "elapsedMs": 1473.7
+      }
+    ]
+  }
+}

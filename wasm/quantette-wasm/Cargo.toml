@@ -1,0 +1,21 @@
+[package]
+name = "quantette-wasm"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Minimal raw C-ABI WebAssembly wrapper around quantette 0.6.0 (OKLab k-means) for compressit"
+publish = false
+
+[lib]
+name = "quantette_wasm"
+crate-type = ["cdylib"]
+
+[dependencies]
+quantette = { version = "=0.6.0", default-features = false, features = ["kmeans"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
