@@ -17,8 +17,13 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run pdf:assets
       - run: npm run typecheck
-      # Fixture-based corpus tests under tests/integration/ use locally generated files (gitignored).
-      - run: npx vitest run --exclude tests/integration/**
+      # Corpus tests under tests/integration/ and 3 fixture-reading unit tests rely on locally generated files (gitignored).
+      - run: >
+          npx vitest run
+          --exclude 'tests/integration/**'
+          --exclude 'src/pdf/__tests__/surgicalImages.test.ts'
+          --exclude 'src/pdf/__tests__/splitPdf.test.ts'
+          --exclude 'src/codecs/__tests__/codecs.test.ts'
       - run: npm run build
         env:
           VITE_SOURCE_URL: https://github.com/${{ github.repository }}
