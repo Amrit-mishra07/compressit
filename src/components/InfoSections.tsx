@@ -68,6 +68,11 @@ export function InfoSections({ sourceCodeUrl, mode }: InfoSectionsProps) {
             <a href="#source-code">{dict.info.sourceLinkLabel}</a>
           )}
         </nav>
+        <p className="footer-credit" aria-label={dict.info.madeByAria}>
+          <span aria-hidden="true">⟨ ✦ </span>
+          {dict.info.madeBy}
+          <span aria-hidden="true"> ✦ ⟩</span>
+        </p>
       </footer>
     </div>
   );

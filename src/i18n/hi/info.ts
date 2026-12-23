@@ -39,6 +39,8 @@ export const hiInfo: Pick<TranslationDict, 'info' | 'infoImage' | 'infoPdf' | 's
     sourceLinkLabel: 'सोर्स कोड',
     licenseLabel: 'AGPL-3.0',
     footerNavLabel: 'कानूनी और सोर्स लिंक',
+    madeBy: 'Made by Amritanshu',
+    madeByAria: 'Made by Amritanshu',
   },
   infoImage: {
     howItWorksHeading: 'इमेज कंप्रेशन कैसे काम करता है',

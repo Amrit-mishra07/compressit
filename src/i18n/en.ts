@@ -694,6 +694,8 @@ export const en = {
     sourceLinkLabel: 'Source code',
     licenseLabel: 'AGPL-3.0',
     footerNavLabel: 'Legal and source links',
+    madeBy: 'Made by Amritanshu',
+    madeByAria: 'Made by Amritanshu',
   },
   checkFile: {
     heading: 'Check my file',
@@ -841,6 +843,19 @@ export const en = {
     processingHint: 'Processing locally using {count} worker slot(s).',
     checkEmptyHint: 'Add a file above to inspect its real format, size, colour profile, filename, and PDF lock status.',
     dropToStart: 'Add images to start compressing on your device.',
+    game: {
+      title: 'Hit the limit',
+      score: '{streak} · best {best}',
+      idleHint: 'While you wait: hit the green band',
+      playingHint: 'Tap Stop inside the green band',
+      hit: 'Fits',
+      over: 'Over',
+      short: 'Short',
+      playButton: 'Play',
+      stopButton: 'Stop',
+      nextButton: 'Next',
+      retryButton: 'Again',
+    },
   },
   langSwitcher: {
     label: 'Language',

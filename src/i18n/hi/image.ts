@@ -447,5 +447,18 @@ export const hiImage: Pick<
     processingHint: '{count} वर्कर स्लॉट से आपके डिवाइस पर प्रोसेस हो रहा है।',
     checkEmptyHint: 'फ़ाइल का असली फ़ॉर्मैट, साइज़, कलर प्रोफ़ाइल, फ़ाइल नाम और PDF लॉक जांचने के लिए ऊपर फ़ाइल जोड़ें।',
     dropToStart: 'अपने डिवाइस पर कंप्रेशन शुरू करने के लिए इमेज जोड़ें।',
+    game: {
+      title: 'लिमिट में रोकें',
+      score: '{streak} · बेस्ट {best}',
+      idleHint: 'इंतज़ार के दौरान: हरे बैंड में रोकें',
+      playingHint: 'हरे बैंड के अंदर रोकें दबाएं',
+      hit: 'फिट',
+      over: 'ज़्यादा',
+      short: 'कम',
+      playButton: 'खेलें',
+      stopButton: 'रोकें',
+      nextButton: 'अगला',
+      retryButton: 'फिर',
+    },
   },
 };

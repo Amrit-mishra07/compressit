@@ -7,6 +7,7 @@ import { BatchItemCard } from '../components/BatchItemCard';
 import { CheckFilePanel } from '../components/CheckFilePanel';
 import { CompareViewer } from '../components/CompareViewer';
 import { Dropzone } from '../components/Dropzone';
+import { LimitGame } from '../components/LimitGame';
 import { LimitGauge } from '../components/LimitGauge';
 import { MascotArt } from '../components/MascotArt';
 import { PhotoCropModal } from '../components/PhotoCropModal';
@@ -566,10 +567,15 @@ export function ImageRoute({ initialMaxKb, seoRouteId }: ImageRouteProps) {
             </section>
           ) : (
             <div className="mascot-empty-row">
-              <MascotArt variant="empty-state" lazy />
-              <p className="muted-text">
-                {mode === 'check' ? dict.imageRoute.checkEmptyHint : dict.imageRoute.dropToStart}
-              </p>
+              <div className="mascot-empty-art">
+                <MascotArt variant="empty-state" lazy />
+              </div>
+              <div className="mascot-empty-body">
+                <p className="muted-text mascot-empty-text">
+                  {mode === 'check' ? dict.imageRoute.checkEmptyHint : dict.imageRoute.dropToStart}
+                </p>
+                <LimitGame />
+              </div>
             </div>
           )}
         </div>
