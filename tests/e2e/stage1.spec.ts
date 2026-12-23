@@ -464,8 +464,12 @@ test.describe('Stage 1 E2E', () => {
     );
     expect(overflow, 'horizontal overflow').toBeLessThanOrEqual(1);
 
-    // Measure interactive target heights on primary controls.
-    const smallTargets = await page.evaluate(() => {
+    // Measure interactive target heights on primary controls (42px fine-pointer desktop, 48px mobile/touch).
+    const isDesktopFine =
+      !testInfo.project.use.isMobile && (page.viewportSize()?.width ?? 0) >= 1024;
+    const minTargetPx = isDesktopFine ? 42 : 48;
+    const minTargetThreshold = minTargetPx - 0.5;
+    const smallTargets = await page.evaluate((threshold) => {
       const els = Array.from(
         document.querySelectorAll<HTMLElement>(
           'button:not([disabled]), a.nav-tab, a.btn, select.select-input',
@@ -477,7 +481,7 @@ test.describe('Stage 1 E2E', () => {
         if (rect.width === 0 || rect.height === 0) continue;
         const style = window.getComputedStyle(el);
         if (style.visibility === 'hidden' || style.display === 'none') continue;
-        if (rect.height < 47.5) {
+        if (rect.height < threshold) {
           issues.push({
             text: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40),
             height: Math.round(rect.height * 10) / 10,
@@ -485,8 +489,8 @@ test.describe('Stage 1 E2E', () => {
         }
       }
       return issues;
-    });
-    expect(smallTargets, 'controls shorter than 48px').toEqual([]);
+    }, minTargetThreshold);
+    expect(smallTargets, `controls shorter than ${minTargetPx}px`).toEqual([]);
 
     // Cycle theme: system -> light -> dark.
     const themeBtn = page.locator('button.theme-toggle');

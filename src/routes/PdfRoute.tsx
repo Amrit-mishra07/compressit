@@ -335,93 +335,99 @@ export function PdfRoute({ initialMaxKb, seoRouteId }: PdfRouteProps) {
         </div>
       )}
 
-      <PdfDropzone
-        onFile={handleSelectFile}
-        isMobile={processor.isMobile}
-        maxBytes={processor.maxBytes}
-        disabled={processor.busy}
-        selectedFilename={selectedFile?.name}
-        selectedBytes={selectedFile?.size}
-      />
-
-      {shareHintVisible && !selectedFile && (
-        <p className="muted-text">{dict.shareTarget.hint}</p>
-      )}
-
-      {!selectedFile && !processor.busy && !processor.result && (
-        <div className="mascot-empty-row">
-          <MascotArt variant="empty-state" lazy />
-          <p className="muted-text">{dict.pdf.dropzone.formatsHint}</p>
-        </div>
-      )}
-
-      <PdfTargetPicker
-        value={target}
-        onChange={setTarget}
-        disabled={processor.busy}
-      />
-
-      {showErrorBanner && processor.error && (
-        <div className="notice notice--error mascot-state-row" role="alert">
-          <MascotArt variant="error" size="sm" />
-          <div className="mascot-state-text">
-            <AlertTriangle className="notice-icon" aria-hidden="true" />
-            <p>
-              {formatPdfError(processor.error.code, {
-                ...(processor.error.detail ? { detail: processor.error.detail } : {}),
-              })}
-            </p>
-          </div>
-        </div>
-      )}
-
-      {processor.busy && (
-        <PdfProgressPanel
-          stage={processor.progressStage}
-          update={processor.progressUpdate}
-          onCancel={processor.cancel}
-          cancelling={processor.cancelling}
-        />
-      )}
-
-      {selectedFile && processor.analysis && (
-        <>
-          <PdfAnalysisPanel
-            analysis={processor.analysis}
-            target={target}
-            allowDropAttachments={guards.allowDropAttachments}
+      <div className="workspace-grid">
+        <div className="workspace-primary page-stack">
+          <PdfDropzone
+            onFile={handleSelectFile}
+            isMobile={processor.isMobile}
+            maxBytes={processor.maxBytes}
+            disabled={processor.busy}
+            selectedFilename={selectedFile?.name}
+            selectedBytes={selectedFile?.size}
           />
 
-          <PdfGuardsPanel
-            analysis={guardsAnalysis}
-            encryptionErrorCode={encryptionErrorCode}
-            guards={guards}
-            onChangeGuards={setGuards}
-            onUnlock={(pw) => void handleUnlock(pw)}
-            onCompress={() => void handleCompress()}
-            unlocking={processor.busy && processor.busyKind === 'analyze'}
+          {shareHintVisible && !selectedFile && (
+            <p className="muted-text">{dict.shareTarget.hint}</p>
+          )}
+
+          {showErrorBanner && processor.error && (
+            <div className="notice notice--error mascot-state-row" role="alert">
+              <MascotArt variant="error" size="sm" />
+              <div className="mascot-state-text">
+                <AlertTriangle className="notice-icon" aria-hidden="true" />
+                <p>
+                  {formatPdfError(processor.error.code, {
+                    ...(processor.error.detail ? { detail: processor.error.detail } : {}),
+                  })}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {processor.busy && (
+            <PdfProgressPanel
+              stage={processor.progressStage}
+              update={processor.progressUpdate}
+              onCancel={processor.cancel}
+              cancelling={processor.cancelling}
+            />
+          )}
+
+          {selectedFile && processor.analysis && (
+            <PdfAnalysisPanel
+              analysis={processor.analysis}
+              target={target}
+              allowDropAttachments={guards.allowDropAttachments}
+            />
+          )}
+
+          {processor.result && (
+            <PdfResultPanel
+              result={processor.result}
+              target={target}
+              canShare={canShare}
+              onDownload={handleDownload}
+              onShare={canShare ? handleShare : undefined}
+              onRasterizeSmallest={() => void handleRasterizeSmallest()}
+              onRequestComparePage={selectedFile ? handleRequestComparePage : undefined}
+              comparePage={processor.comparePage}
+              compareLoading={processor.compareLoading}
+              compareError={processor.compareError}
+              pageCount={processor.analysis?.pageCount}
+              onReset={handleReset}
+              busy={processor.busy}
+            />
+          )}
+
+          {!selectedFile && !processor.busy && !processor.result && (
+            <div className="mascot-empty-row">
+              <MascotArt variant="empty-state" lazy />
+              <p className="muted-text">{dict.pdf.dropzone.formatsHint}</p>
+            </div>
+          )}
+        </div>
+
+        <div className="workspace-sidebar page-stack">
+          <PdfTargetPicker
+            value={target}
+            onChange={setTarget}
             disabled={processor.busy}
           />
-        </>
-      )}
 
-      {processor.result && (
-        <PdfResultPanel
-          result={processor.result}
-          target={target}
-          canShare={canShare}
-          onDownload={handleDownload}
-          onShare={canShare ? handleShare : undefined}
-          onRasterizeSmallest={() => void handleRasterizeSmallest()}
-          onRequestComparePage={selectedFile ? handleRequestComparePage : undefined}
-          comparePage={processor.comparePage}
-          compareLoading={processor.compareLoading}
-          compareError={processor.compareError}
-          pageCount={processor.analysis?.pageCount}
-          onReset={handleReset}
-          busy={processor.busy}
-        />
-      )}
+          {selectedFile && processor.analysis && (
+            <PdfGuardsPanel
+              analysis={guardsAnalysis}
+              encryptionErrorCode={encryptionErrorCode}
+              guards={guards}
+              onChangeGuards={setGuards}
+              onUnlock={(pw) => void handleUnlock(pw)}
+              onCompress={() => void handleCompress()}
+              unlocking={processor.busy && processor.busyKind === 'analyze'}
+              disabled={processor.busy}
+            />
+          )}
+        </div>
+      </div>
 
       {seoEntry && (
         <section className="seo-intro" aria-label={seoEntry.headline}>

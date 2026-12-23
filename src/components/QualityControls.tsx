@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import type { FitMode, ImageOutputFormat, QualityPresetId, ResizeSpec } from '../types';
 import { useI18n } from '../i18n';
+import { SelectField } from './SelectField';
 
 export type OutputFormatChoice = 'auto' | ImageOutputFormat;
 
@@ -82,6 +83,9 @@ export function QualityControls({
             </button>
           ))}
         </div>
+        {hasRule && value.makeItUnder && (
+          <p className="muted-text">{dict.quality.presetOverriddenByRule}</p>
+        )}
       </fieldset>
 
       {hasRule && (
@@ -102,35 +106,63 @@ export function QualityControls({
           <label className="field-label" htmlFor={formatId}>
             {dict.quality.outputFormatLabel}
           </label>
-          <select
+          <SelectField
             id={formatId}
-            className="select-input"
             value={value.outputFormat}
             disabled={ruleLockedFormat}
-            onChange={(event) => update('outputFormat', event.target.value as OutputFormatChoice)}
-          >
-            <option value="auto">{dict.quality.formatAuto}</option>
-            <option value="jpeg">{dict.quality.formatJpeg}</option>
-            <option value="png">{dict.quality.formatPng}</option>
-            <option value="webp">{dict.quality.formatWebp}</option>
-          </select>
+            onChange={(nextVal) => update('outputFormat', nextVal as OutputFormatChoice)}
+            options={[
+              {
+                value: 'auto',
+                label: dict.quality.formatAuto,
+                description: dict.quality.formatAutoDesc,
+              },
+              {
+                value: 'jpeg',
+                label: dict.quality.formatJpeg,
+                description: dict.quality.formatJpegDesc,
+              },
+              {
+                value: 'png',
+                label: dict.quality.formatPng,
+                description: dict.quality.formatPngDesc,
+              },
+              {
+                value: 'webp',
+                label: dict.quality.formatWebp,
+                description: dict.quality.formatWebpDesc,
+              },
+            ]}
+          />
         </div>
 
         <div className="field-group">
           <label className="field-label" htmlFor={resizeModeId}>
             {dict.quality.resizeLegend}
           </label>
-          <select
+          <SelectField
             id={resizeModeId}
-            className="select-input"
             value={value.resize.mode}
             disabled={ruleLockedDimensions}
-            onChange={(event) => updateResize({ mode: event.target.value as ResizeSpec['mode'] })}
-          >
-            <option value="none">{dict.quality.resizeNone}</option>
-            <option value="px">{dict.quality.resizePx}</option>
-            <option value="cm-dpi">{dict.quality.resizeCm}</option>
-          </select>
+            onChange={(nextVal) => updateResize({ mode: nextVal as ResizeSpec['mode'] })}
+            options={[
+              {
+                value: 'none',
+                label: dict.quality.resizeNone,
+                description: dict.quality.resizeNoneDesc,
+              },
+              {
+                value: 'px',
+                label: dict.quality.resizePx,
+                description: dict.quality.resizePxDesc,
+              },
+              {
+                value: 'cm-dpi',
+                label: dict.quality.resizeCm,
+                description: dict.quality.resizeCmDesc,
+              },
+            ]}
+          />
         </div>
       </div>
 
@@ -240,17 +272,33 @@ export function QualityControls({
             <label className="field-label" htmlFor={fitModeId}>
               {dict.quality.fitModeLabel}
             </label>
-            <select
+            <SelectField
               id={fitModeId}
-              className="select-input"
               value={value.resize.fit}
-              onChange={(event) => updateResize({ fit: event.target.value as FitMode })}
-            >
-              <option value="contain">{dict.quality.fitContain}</option>
-              <option value="pad">{dict.quality.fitPad}</option>
-              <option value="crop">{dict.quality.fitCrop}</option>
-              <option value="stretch">{dict.quality.fitStretch}</option>
-            </select>
+              onChange={(nextVal) => updateResize({ fit: nextVal as FitMode })}
+              options={[
+                {
+                  value: 'contain',
+                  label: dict.quality.fitContain,
+                  description: dict.quality.fitContainDesc,
+                },
+                {
+                  value: 'pad',
+                  label: dict.quality.fitPad,
+                  description: dict.quality.fitPadDesc,
+                },
+                {
+                  value: 'crop',
+                  label: dict.quality.fitCrop,
+                  description: dict.quality.fitCropDesc,
+                },
+                {
+                  value: 'stretch',
+                  label: dict.quality.fitStretch,
+                  description: dict.quality.fitStretchDesc,
+                },
+              ]}
+            />
           </div>
         </div>
       )}

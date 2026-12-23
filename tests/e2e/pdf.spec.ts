@@ -154,8 +154,11 @@ async function assertNoHorizontalOverflow(page: Page) {
   expect(overflow, 'horizontal overflow px').toBeLessThanOrEqual(1);
 }
 
-async function assertTouchTargets(page: Page) {
-  const smallTargets = await page.evaluate(() => {
+async function assertTouchTargets(page: Page, isMobile: boolean) {
+  const isDesktopFine = !isMobile && (page.viewportSize()?.width ?? 0) >= 1024;
+  const minTargetPx = isDesktopFine ? 42 : 48;
+  const minTargetThreshold = minTargetPx - 0.5;
+  const smallTargets = await page.evaluate((threshold) => {
     const els = Array.from(
       document.querySelectorAll<HTMLElement>(
         'button:not([disabled]), a.nav-tab, a.btn, select.select-input',
@@ -167,7 +170,7 @@ async function assertTouchTargets(page: Page) {
       if (rect.width === 0 || rect.height === 0) continue;
       const style = window.getComputedStyle(el);
       if (style.visibility === 'hidden' || style.display === 'none') continue;
-      if (rect.height < 47.5) {
+      if (rect.height < threshold) {
         issues.push({
           text: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40),
           height: Math.round(rect.height * 10) / 10,
@@ -175,8 +178,8 @@ async function assertTouchTargets(page: Page) {
       }
     }
     return issues;
-  });
-  expect(smallTargets, 'visible interactive controls shorter than 48px').toEqual([]);
+  }, minTargetThreshold);
+  expect(smallTargets, `visible interactive controls shorter than ${minTargetPx}px`).toEqual([]);
 }
 
 async function uploadPdfAndWaitForAnalysis(page: Page, filename: string) {
@@ -221,10 +224,11 @@ test.describe('Stage 2 PDF E2E', () => {
     const origin = new URL(baseURL!).origin;
     const guards = await installGuards(page, origin);
 
+    const isMobile = testInfo.project.use.isMobile === true;
     await page.goto('/pdf');
     await expect(page.getByLabel('Choose a PDF file to analyse and compress')).toBeAttached();
     await assertNoHorizontalOverflow(page);
-    await assertTouchTargets(page);
+    await assertTouchTargets(page, isMobile);
     await assertNoRawSsimInBody(page);
 
     // Explicitly select 500 KB target.
@@ -251,7 +255,7 @@ test.describe('Stage 2 PDF E2E', () => {
     expect(guards.gsWasmRequests, 'zero unnecessary /wasm/gs/gs.wasm requests').toEqual([]);
     await assertNoRawSsimInBody(page);
     await assertNoHorizontalOverflow(page);
-    await assertTouchTargets(page);
+    await assertTouchTargets(page, isMobile);
 
     if (testInfo.project.name === 'desktop') {
       await saveShot(page, 'pdf-desktop-result.png');

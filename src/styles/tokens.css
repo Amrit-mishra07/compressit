@@ -148,3 +148,18 @@
     --color-shadow: light-dark(rgba(20, 33, 61, 0.14), rgba(0, 0, 0, 0.45));
   }
 }
+
+/* Laptop / desktop layout calibration */
+@media (min-width: 1024px) {
+  :root {
+    --content-max: 1120px;
+    --page-pad: clamp(1.5rem, 4vw, 2.5rem);
+  }
+}
+
+/* Finer control height for mouse/trackpad pointers on laptops & desktops; touch stays 48px */
+@media (min-width: 1024px) and (pointer: fine) {
+  :root {
+    --target-min: 42px;
+  }
+}

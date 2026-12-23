@@ -20,6 +20,7 @@ import type { TranslationDict } from '../../i18n';
 import { CompareViewer } from '../CompareViewer';
 import { LimitGauge } from '../LimitGauge';
 import { MascotArt } from '../MascotArt';
+import { SelectField } from '../SelectField';
 
 export interface PdfComparePageData {
   pageIndex: number;
@@ -365,28 +366,26 @@ export function PdfResultPanel({
               <label className="field-label" htmlFor={pageSelectId}>
                 {dict.pdf.result.comparePageLabel}
               </label>
-              <select
+              <SelectField
                 id={pageSelectId}
-                className="select-input tabular-nums"
-                value={selectedPage}
+                className="tabular-nums"
+                value={String(selectedPage)}
                 disabled={compareLoading}
-                onChange={(event) => {
-                  const next = Number(event.target.value);
+                onChange={(nextVal) => {
+                  const next = Number(nextVal);
                   setSelectedPage(next);
                   if (compareOpen) {
                     onRequestComparePage(next);
                   }
                 }}
-              >
-                {Array.from({ length: safePageCount }, (_item, index) => (
-                  <option key={index} value={index}>
-                    {formatTemplate(dict.pdf.result.comparePageOption, {
-                      page: index + 1,
-                      total: safePageCount,
-                    })}
-                  </option>
-                ))}
-              </select>
+                options={Array.from({ length: safePageCount }, (_item, index) => ({
+                  value: String(index),
+                  label: formatTemplate(dict.pdf.result.comparePageOption, {
+                    page: index + 1,
+                    total: safePageCount,
+                  }),
+                }))}
+              />
             </div>
           )}
 

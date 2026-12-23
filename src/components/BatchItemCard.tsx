@@ -7,6 +7,7 @@ import {
   Download,
   FileImage,
   FileText,
+  RotateCw,
   Share2,
   Sparkles,
   Trash2,
@@ -63,6 +64,8 @@ export interface BatchItemCardProps {
   onCrop?: (id: string) => void;
   onShare?: (id: string) => void;
   onDownload?: (id: string) => void;
+  onReprocess?: (id: string) => void;
+  settingsStale?: boolean;
   onRemove: (id: string) => void;
   onCancel?: (id: string) => void;
 }
@@ -174,6 +177,8 @@ export function BatchItemCard({
   onCrop,
   onShare,
   onDownload,
+  onReprocess,
+  settingsStale = false,
   onRemove,
   onCancel,
 }: BatchItemCardProps) {
@@ -278,6 +283,24 @@ export function BatchItemCard({
             )}
           </div>
         </div>
+
+        {!isPdf && onReprocess && (
+          <button
+            type="button"
+            className={`batch-refresh-btn${settingsStale ? ' batch-refresh-btn--stale' : ''}`}
+            disabled={isWorking}
+            aria-busy={isWorking}
+            aria-label={`${dict.batch.reprocessTooltip}: ${displayName}`}
+            title={dict.batch.reprocessTooltip}
+            onClick={() => onReprocess(item.id)}
+          >
+            <RotateCw
+              size={18}
+              className={isWorking ? 'icon-spin' : undefined}
+              aria-hidden="true"
+            />
+          </button>
+        )}
       </div>
 
       {isWorking && (

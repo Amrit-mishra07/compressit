@@ -136,7 +136,7 @@
     inset-block-start: var(--space-3);
   }
 
-  /* Left-aligned single-column app shell (max 760px) */
+  /* Single-column shell on phones (<768px); centered on tablets/laptops */
   .app-shell {
     inline-size: 100%;
     max-inline-size: calc(var(--content-max) + 2 * var(--page-pad));
@@ -149,6 +149,21 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
+  }
+
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .workspace-primary,
+  .workspace-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-inline-size: 0;
   }
 
   .hero-block {
@@ -1332,14 +1347,293 @@
     line-height: 1.4;
   }
 
+  .preset-help {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.45;
+  }
+
+  .panel-header + .preset-help {
+    margin-block-start: calc(var(--space-2) * -1);
+  }
+
+  /* Branded native <select> with customizable dropdown picker (base-select) */
+  .select-field,
   .select-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    inline-size: 100%;
     min-block-size: var(--target-min);
-    padding-inline: var(--space-3);
-    border-radius: var(--radius-row);
+    padding: 0;
+    border-radius: var(--radius-button);
     border: 1px solid var(--color-border-control);
     background-color: var(--color-surface);
     color: var(--color-ink);
-    inline-size: 100%;
+    font-size: max(1rem, 1em);
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .select-field:not(:has(> button)),
+  .select-input:not(:has(> button)) {
+    padding-block: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+
+  .select-field:hover:not(:disabled),
+  .select-input:hover:not(:disabled) {
+    background-color: var(--color-surface-subtle);
+  }
+
+  .select-field:open,
+  .select-input:open {
+    border-color: var(--color-accent);
+  }
+
+  .select-field:disabled,
+  .select-input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .select-field > button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: var(--target-min);
+    padding-block: var(--space-2);
+    padding-inline-start: var(--space-3);
+    padding-inline-end: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: inherit;
+  }
+
+  .select-field selectedcontent {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: start;
+  }
+
+  .select-field selectedcontent .option-text {
+    display: inline;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .select-field selectedcontent .option-title {
+    font-weight: 500;
+  }
+
+  .select-field selectedcontent .option-desc,
+  .select-field selectedcontent .visually-hidden {
+    display: none;
+  }
+
+  .option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .option-title {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+    line-height: 1.3;
+  }
+
+  .option-desc {
+    font-size: var(--text-xs);
+    font-weight: 400;
+    color: var(--color-ink-muted);
+    line-height: 1.35;
+  }
+
+  @supports (appearance: base-select) {
+    .select-field,
+    .select-field::picker(select),
+    .select-input,
+    .select-input::picker(select) {
+      appearance: base-select;
+    }
+
+    .select-field::picker-icon,
+    .select-input::picker-icon {
+      content: '';
+      flex-shrink: 0;
+      inline-size: 0.55rem;
+      block-size: 0.55rem;
+      margin-inline-start: auto;
+      margin-inline-end: var(--space-3);
+      border-inline-end: 1.75px solid var(--color-ink-muted);
+      border-block-end: 1.75px solid var(--color-ink-muted);
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    .select-field:open::picker-icon,
+    .select-input:open::picker-icon {
+      border-color: var(--color-ink);
+      transform: translateY(2px) rotate(225deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .select-field::picker-icon,
+      .select-input::picker-icon {
+        transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease;
+      }
+    }
+
+    .select-field::picker(select),
+    .select-input::picker(select) {
+      box-sizing: border-box;
+      inline-size: anchor-size(width);
+      min-inline-size: min(260px, calc(100vw - 2rem));
+      max-inline-size: calc(100vw - 2rem);
+      max-block-size: min(380px, 60dvh);
+      margin-block-start: 4px;
+      padding: var(--space-2);
+      overflow-y: auto;
+      scrollbar-gutter: stable;
+      overscroll-behavior: contain;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 12px;
+      background-color: var(--color-surface);
+      color: var(--color-ink);
+      box-shadow: 0 12px 32px var(--color-shadow);
+    }
+
+    .select-field optgroup,
+    .select-input optgroup {
+      margin: 0;
+      padding: var(--space-1) 0 0;
+      border: 0;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--color-ink-muted);
+    }
+
+    .select-field option + optgroup,
+    .select-field optgroup + optgroup,
+    .select-input option + optgroup,
+    .select-input optgroup + optgroup {
+      margin-block-start: var(--space-2);
+      padding-block-start: var(--space-2);
+      border-block-start: 1px solid var(--color-border-subtle);
+    }
+
+    .select-field optgroup:has(+ option),
+    .select-input optgroup:has(+ option) {
+      margin-block-end: var(--space-2);
+      padding-block-end: var(--space-2);
+      border-block-end: 1px solid var(--color-border-subtle);
+    }
+
+    .select-field optgroup::before,
+    .select-field optgroup > legend,
+    .select-input optgroup::before,
+    .select-input optgroup > legend {
+      display: block;
+      padding: var(--space-2) var(--space-3) var(--space-1);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--color-ink-muted);
+    }
+
+    .select-field option,
+    .select-input option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: 8px;
+      color: var(--color-ink);
+      font-size: var(--text-sm);
+      font-weight: 400;
+      line-height: 1.35;
+      white-space: normal;
+      cursor: pointer;
+    }
+
+    .select-field option:hover,
+    .select-input option:hover {
+      background-color: var(--color-surface-subtle);
+    }
+
+    .select-field option:focus-visible,
+    .select-input option:focus-visible {
+      background-color: var(--color-surface-subtle);
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
+    }
+
+    .select-field option:checked,
+    .select-input option:checked {
+      background-color: var(--color-accent-soft);
+      color: var(--color-ink);
+    }
+
+    .select-field option:checked .option-title,
+    .select-input option:checked .option-title {
+      color: var(--color-accent-text);
+      font-weight: 600;
+    }
+
+    .select-field option:checked:hover,
+    .select-field option:checked:focus-visible,
+    .select-input option:checked:hover,
+    .select-input option:checked:focus-visible {
+      background-color: var(--color-accent-soft);
+    }
+
+    .select-field option::checkmark,
+    .select-input option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+      margin-block-start: 2px;
+      color: var(--color-accent-text);
+      font-weight: 700;
+    }
+  }
+
+  @supports not (appearance: base-select) {
+    .select-field,
+    .select-input {
+      appearance: none;
+      -webkit-appearance: none;
+      display: block;
+      block-size: var(--target-min);
+      padding-block: 0;
+      padding-inline-start: var(--space-3);
+      padding-inline-end: 2.25rem;
+      line-height: normal;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%236b7994' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 1rem 1rem;
+    }
   }
 
   .chip-row {
@@ -1648,6 +1942,52 @@
     overflow-wrap: anywhere;
   }
 
+  .batch-refresh-btn {
+    flex-shrink: 0;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--target-min);
+    min-block-size: var(--target-min);
+    padding: 0;
+    border-radius: var(--radius-button);
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-surface);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .batch-refresh-btn:hover:not(:disabled) {
+    background-color: var(--color-surface-subtle);
+    border-color: var(--color-border-control);
+    color: var(--color-ink);
+  }
+
+  .batch-refresh-btn--stale {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent-text);
+  }
+
+  .batch-refresh-btn:disabled {
+    opacity: 0.65;
+    cursor: progress;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .icon-spin {
+      animation: compressit-spin 0.9s linear infinite;
+    }
+  }
+
+  @keyframes compressit-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   .batch-stats {
     display: flex;
     flex-wrap: wrap;
@@ -1740,9 +2080,23 @@
   .btn-primary,
   .btn-secondary,
   .theme-toggle,
+  .select-field,
+  .select-field::picker(select),
+  .select-input,
   dialog.app-dialog {
     forced-color-adjust: auto;
     border-color: CanvasText;
+  }
+
+  .select-field::picker-icon,
+  .select-input::picker-icon {
+    border-color: CanvasText;
+  }
+
+  .select-field option:checked,
+  .select-input option:checked {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
   }
 
   .limit-gauge-bar {
@@ -2418,5 +2772,89 @@
   .seo-intro {
     forced-color-adjust: auto;
     border-color: CanvasText;
+  }
+}
+
+/* Responsive layout calibration: tablets (768px–1023px) & laptops/desktops (>=1024px) */
+@layer components {
+  @media (min-width: 768px) {
+    .app-shell {
+      margin-inline: auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-block {
+      max-inline-size: 68ch;
+    }
+
+    .hero-subhead {
+      max-inline-size: 62ch;
+    }
+
+    .workspace-grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .workspace-sidebar .preset-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .workspace-sidebar .preset-option {
+      padding: var(--space-2) var(--space-3);
+    }
+
+    .seo-intro-lead,
+    .seo-tips {
+      max-inline-size: 74ch;
+    }
+
+    .info-sections {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8) var(--space-10);
+      align-items: start;
+    }
+
+    #how-it-works,
+    #faq,
+    #source-code,
+    .site-footer {
+      grid-column: 1 / -1;
+    }
+
+    #how-it-works .info-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4) var(--space-8);
+    }
+
+    #faq .faq-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-8);
+    }
+
+    #source-code p {
+      max-inline-size: 72ch;
+    }
+
+    .not-found {
+      align-items: center;
+      text-align: center;
+      padding-block: var(--space-12);
+    }
+
+    .not-found .hero-subhead {
+      margin-inline: auto;
+    }
+  }
+
+  @media (min-width: 1024px) and (pointer: fine) {
+    .workspace-sidebar .chip-btn {
+      padding-inline: var(--space-3);
+    }
   }
 }

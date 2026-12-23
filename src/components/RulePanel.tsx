@@ -5,6 +5,8 @@ import { formatBytes, kbToMaxBytes, kbToMinBytes } from '../core/bytes';
 import { parseRequirementText } from '../core/parser';
 import { PRESETS, PRESET_GROUPS, getPresetById } from '../data/presets';
 import { useI18n } from '../i18n';
+import { SelectField } from './SelectField';
+import type { SelectFieldGroup } from './SelectField';
 
 export interface RulePanelProps {
   activeRule: FormRule | undefined;
@@ -75,6 +77,20 @@ export function RulePanel({
   const [formats, setFormats] = useState<SupportedFormat[]>(['jpeg']);
   const [grayscale, setGrayscale] = useState(false);
   const [background, setBackground] = useState('#FFFFFF');
+
+  const presetGroups = useMemo<SelectFieldGroup[]>(
+    () =>
+      PRESET_GROUPS.map((group) => ({
+        id: group.id,
+        label: getPresetGroupLabel(group.labelKey),
+        options: PRESETS.filter((preset) => preset.group === group.id).map((preset) => ({
+          value: preset.id,
+          label: getPresetLabel(preset.labelKey),
+          description: dict.presets.descriptions[preset.labelKey],
+        })),
+      })),
+    [dict.presets.descriptions, getPresetGroupLabel, getPresetLabel],
+  );
 
   const selectedPreset = selectedPresetId ? getPresetById(selectedPresetId) : undefined;
 
@@ -233,28 +249,32 @@ export function RulePanel({
         <span className="muted-text">{dict.presets.disclaimer}</span>
       </div>
 
+      <p className="preset-help">{dict.presets.presetHelp}</p>
+
       <div className="field-group">
         <label className="visually-hidden" htmlFor={selectId}>
           {dict.presets.selectorLabel}
         </label>
-        <select
+        <SelectField
           id={selectId}
-          className="select-input"
           value={selectedPresetId ?? (activeRule ? '__custom__' : '')}
-          onChange={(event) => handlePresetChange(event.target.value)}
-        >
-          <option value="">{dict.presets.noneOption}</option>
-          {PRESET_GROUPS.map((group) => (
-            <optgroup key={group.id} label={getPresetGroupLabel(group.labelKey)}>
-              {PRESETS.filter((preset) => preset.group === group.id).map((preset) => (
-                <option key={preset.id} value={preset.id}>
-                  {getPresetLabel(preset.labelKey)}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          <option value="__custom__">{dict.presets.customOption}</option>
-        </select>
+          onChange={handlePresetChange}
+          options={[
+            {
+              value: '',
+              label: dict.presets.noneOption,
+              description: dict.presets.noneOptionDesc,
+            },
+          ]}
+          groups={presetGroups}
+          trailingOptions={[
+            {
+              value: '__custom__',
+              label: dict.presets.customOption,
+              description: dict.presets.customOptionDesc,
+            },
+          ]}
+        />
       </div>
 
       {selectedPreset?.sourceUrl && selectedPreset.verifiedOn && (
@@ -484,16 +504,28 @@ export function RulePanel({
               <label className="field-label" htmlFor={dimModeId}>
                 {dict.presets.dimModeLabel}
               </label>
-              <select
+              <SelectField
                 id={dimModeId}
-                className="select-input"
                 value={dimMode}
-                onChange={(event) => setDimMode(event.target.value as DimMode)}
-              >
-                <option value="none">{dict.presets.dimModeNone}</option>
-                <option value="px">{dict.presets.dimModePx}</option>
-                <option value="cm">{dict.presets.dimModeCm}</option>
-              </select>
+                onChange={(nextVal) => setDimMode(nextVal as DimMode)}
+                options={[
+                  {
+                    value: 'none',
+                    label: dict.presets.dimModeNone,
+                    description: dict.presets.dimModeNoneDesc,
+                  },
+                  {
+                    value: 'px',
+                    label: dict.presets.dimModePx,
+                    description: dict.presets.dimModePxDesc,
+                  },
+                  {
+                    value: 'cm',
+                    label: dict.presets.dimModeCm,
+                    description: dict.presets.dimModeCmDesc,
+                  },
+                ]}
+              />
             </div>
           </div>
 

@@ -250,6 +250,11 @@ export function useBatchProcessor() {
       const rec = itemsRef.current.get(id);
       if (!rec || !rec.bytes) return;
 
+      if (rec.taskId) {
+        poolRef.current?.cancel(rec.taskId);
+        rec.taskId = undefined;
+      }
+
       const pool = ensurePool();
       const effectiveRule = config.rule;
       const effectiveDocKind: DocKind | undefined =
@@ -322,6 +327,7 @@ export function useBatchProcessor() {
         needsCrop: needsCropFlag,
       });
 
+      let currentTaskId: string | undefined;
       try {
         let predecoded = rec.predecoded;
         if (rec.report?.detectedFormat === 'heic' && !predecoded) {
@@ -349,9 +355,11 @@ export function useBatchProcessor() {
           predecoded,
         );
 
+        currentTaskId = handle.id;
         rec.taskId = handle.id;
         const result = await handle.promise;
-        if (!itemsRef.current.has(id)) return;
+        const currentAfter = itemsRef.current.get(id);
+        if (!currentAfter || currentAfter.taskId !== handle.id) return;
 
         revokeUrl(rec.outputUrl);
         const outputBlob = new Blob([result.bytes], { type: result.mime });
@@ -377,7 +385,8 @@ export function useBatchProcessor() {
           }),
         );
       } catch (err) {
-        if (!itemsRef.current.has(id)) return;
+        const currentErr = itemsRef.current.get(id);
+        if (!currentErr || currentErr.taskId !== currentTaskId) return;
         const code: ErrorCode =
           err instanceof CodecError ? err.code : 'internal-error';
         if (code === 'cancelled') {

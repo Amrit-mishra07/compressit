@@ -124,8 +124,11 @@ async function assertNoHorizontalOverflow(page: Page, label?: string) {
   expect(overflow, label ? `horizontal overflow (${label})` : 'horizontal overflow').toBeLessThanOrEqual(1);
 }
 
-async function assertTouchTargets(page: Page, label?: string) {
-  const smallTargets = await page.evaluate(() => {
+async function assertTouchTargets(page: Page, isMobile: boolean, label?: string) {
+  const isDesktopFine = !isMobile && (page.viewportSize()?.width ?? 0) >= 1024;
+  const minTargetPx = isDesktopFine ? 42 : 48;
+  const minTargetThreshold = minTargetPx - 0.5;
+  const smallTargets = await page.evaluate((threshold) => {
     const els = Array.from(
       document.querySelectorAll<HTMLElement>(
         'button:not([disabled]), a.nav-tab, a.btn, a.lang-switch-btn, select.select-input',
@@ -137,7 +140,7 @@ async function assertTouchTargets(page: Page, label?: string) {
       if (rect.width === 0 || rect.height === 0) continue;
       const style = window.getComputedStyle(el);
       if (style.visibility === 'hidden' || style.display === 'none') continue;
-      if (rect.height < 47.5) {
+      if (rect.height < threshold) {
         issues.push({
           text: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40),
           height: Math.round(rect.height * 10) / 10,
@@ -145,10 +148,12 @@ async function assertTouchTargets(page: Page, label?: string) {
       }
     }
     return issues;
-  });
+  }, minTargetThreshold);
   expect(
     smallTargets,
-    label ? `visible interactive controls shorter than 48px (${label})` : 'visible interactive controls shorter than 48px',
+    label
+      ? `visible interactive controls shorter than ${minTargetPx}px (${label})`
+      : `visible interactive controls shorter than ${minTargetPx}px`,
   ).toEqual([]);
 }
 
@@ -443,14 +448,15 @@ test.describe('Stage 3 E2E', () => {
     // File card should still be mounted in the queue.
     await expect(page.locator('li.batch-card').first()).toBeVisible();
 
+    const isMobile = testInfo.project.use.isMobile === true;
     await assertNoHorizontalOverflow(page, '/hi/image (with file)');
-    await assertTouchTargets(page, '/hi/image (with file)');
+    await assertTouchTargets(page, isMobile, '/hi/image (with file)');
 
     if (testInfo.project.name === 'mobile') {
       await page.goto('/hi/image');
       await expect(page.getByRole('heading', { level: 1, name: 'अपनी फ़ाइल को लिमिट के अंदर लाएं' })).toBeVisible();
       await assertNoHorizontalOverflow(page, '/hi/image mobile');
-      await assertTouchTargets(page, '/hi/image mobile');
+      await assertTouchTargets(page, isMobile, '/hi/image mobile');
       await saveShot(page, 'stage3-hi-image-mobile.png');
 
       await page.goto('/hi/compress-pdf-to-200kb');
@@ -458,14 +464,14 @@ test.describe('Stage 3 E2E', () => {
       await expect(page.getByRole('heading', { level: 1, name: 'PDF को 200 KB से कम करें' })).toBeVisible();
       await expect(page.getByRole('heading', { name: 'PDF कंप्रेशन कैसे काम करता है' })).toBeVisible();
       await assertNoHorizontalOverflow(page, '/hi/compress-pdf-to-200kb mobile');
-      await assertTouchTargets(page, '/hi/compress-pdf-to-200kb mobile');
+      await assertTouchTargets(page, isMobile, '/hi/compress-pdf-to-200kb mobile');
       await saveShot(page, 'stage3-hi-pdf-200kb-mobile.png');
     } else {
       await page.goto('/hi/compress-pdf-to-200kb');
       await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
       await expect(page.getByRole('heading', { level: 1, name: 'PDF को 200 KB से कम करें' })).toBeVisible();
       await assertNoHorizontalOverflow(page, '/hi/compress-pdf-to-200kb desktop');
-      await assertTouchTargets(page, '/hi/compress-pdf-to-200kb desktop');
+      await assertTouchTargets(page, isMobile, '/hi/compress-pdf-to-200kb desktop');
     }
 
     // Switch back to EN via switcher.
@@ -500,7 +506,7 @@ test.describe('Stage 3 E2E', () => {
     await expect(waBanner).toBeVisible();
     await expect(waBanner).toContainText('Open in Chrome or Safari');
     await assertNoHorizontalOverflow(waPage, 'WhatsApp UA');
-    await assertTouchTargets(waPage, 'WhatsApp UA');
+    await assertTouchTargets(waPage, isMobile, 'WhatsApp UA');
     if (isMobile) {
       await saveShot(waPage, 'stage3-whatsapp-banner-mobile.png');
     }

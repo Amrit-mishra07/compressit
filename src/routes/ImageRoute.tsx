@@ -154,12 +154,58 @@ export function ImageRoute({ initialMaxKb, seoRouteId }: ImageRouteProps) {
     [mode, activeRule, sourceRuleName, docKind, allowBinarize, quality],
   );
 
+  const configSig = JSON.stringify({
+    rule: activeRule ?? null,
+    docKind: docKind ?? null,
+    allowBinarize,
+    quality,
+  });
+  const [lastAppliedSig, setLastAppliedSig] = useState(configSig);
+  const itemsRef = useRef(processor.items);
+  itemsRef.current = processor.items;
+
+  const settingsStale = mode === 'compress' && totalCount > 0 && configSig !== lastAppliedSig;
+
   const handleFiles = useCallback(
     (files: File[]) => {
+      setLastAppliedSig(configSig);
       void processor.addFiles(files, currentConfig());
     },
-    [processor, currentConfig],
+    [processor, currentConfig, configSig],
   );
+
+  const handleReprocessItem = useCallback(
+    (id: string) => {
+      setLastAppliedSig(configSig);
+      void processor.reprocessItem(id, currentConfig());
+    },
+    [processor, currentConfig, configSig],
+  );
+
+  // Auto-reprocess existing image items (debounced) when compression settings change.
+  useEffect(() => {
+    if (mode !== 'compress') return;
+    if (totalCount === 0) {
+      if (configSig !== lastAppliedSig) {
+        setLastAppliedSig(configSig);
+      }
+      return;
+    }
+    if (configSig === lastAppliedSig) return;
+
+    const timer = window.setTimeout(() => {
+      const cfg = currentConfig();
+      setLastAppliedSig(configSig);
+      for (const item of itemsRef.current) {
+        if (item.report?.detectedFormat === 'pdf' || item.status === 'checking') {
+          continue;
+        }
+        void processor.reprocessItem(item.id, cfg);
+      }
+    }, 250);
+
+    return () => window.clearTimeout(timer);
+  }, [mode, totalCount, configSig, lastAppliedSig, currentConfig, processor]);
 
   // Consume Web Share Target files exactly once (guarded against React StrictMode double-invoke).
   useEffect(() => {
@@ -176,6 +222,7 @@ export function ImageRoute({ initialMaxKb, seoRouteId }: ImageRouteProps) {
 
     void consumeSharedFiles('image').then((files) => {
       if (files.length > 0) {
+        setLastAppliedSig(configSig);
         setShareNotice(formatTemplate(dict.shareTarget.receivedImages, { count: files.length }));
         void processor.addFiles(files, currentConfig());
       } else {
@@ -189,6 +236,7 @@ export function ImageRoute({ initialMaxKb, seoRouteId }: ImageRouteProps) {
     navigate,
     processor,
     currentConfig,
+    configSig,
     formatTemplate,
     dict.shareTarget.receivedImages,
     dict.shareTarget.emptyOrWrongType,
@@ -362,25 +410,6 @@ export function ImageRoute({ initialMaxKb, seoRouteId }: ImageRouteProps) {
         </div>
       )}
 
-      <div className="mode-tabs" role="group" aria-label={dict.imageRoute.modeTabsLabel}>
-        <button
-          type="button"
-          className="mode-tab"
-          aria-pressed={mode === 'compress'}
-          onClick={() => setMode('compress')}
-        >
-          {dict.imageRoute.compressTab}
-        </button>
-        <button
-          type="button"
-          className="mode-tab"
-          aria-pressed={mode === 'check'}
-          onClick={() => setMode('check')}
-        >
-          {dict.imageRoute.checkTab}
-        </button>
-      </div>
-
       {processor.canvasNoiseDetected && (
         <div className="notice notice--info" role="status">
           <Info className="notice-icon" aria-hidden="true" />
@@ -395,149 +424,177 @@ export function ImageRoute({ initialMaxKb, seoRouteId }: ImageRouteProps) {
         </div>
       )}
 
-      <Dropzone
-        onFiles={handleFiles}
-        maxBatchCount={processor.maxBatchCount}
-        isMobile={processor.isMobile}
-      />
-
-      {shareHintVisible && totalCount === 0 && (
-        <p className="muted-text">{dict.shareTarget.hint}</p>
-      )}
-
-      {activeRule && totalCount === 0 && (
-        <LimitGauge
-          maxBytes={activeRule.maxBytes}
-          minBytes={activeRule.minBytes}
-          label={sourceRuleName}
-        />
-      )}
-
-      <RulePanel
-        activeRule={activeRule}
-        selectedPresetId={selectedPresetId}
-        sourceRuleName={sourceRuleName}
-        onSelectPreset={handleSelectPreset}
-        onApplyCustomRule={handleApplyCustomRule}
-        onClearRule={handleClearRule}
-      />
-
-      {mode === 'compress' && (
-        <QualityControls
-          value={quality}
-          onChange={setQuality}
-          hasRule={Boolean(activeRule)}
-          ruleLockedFormat={Boolean(activeRule && activeRule.formats.length === 1)}
-          ruleLockedDimensions={Boolean(activeRule?.widthPx && activeRule?.heightPx)}
-        />
-      )}
-
-      {totalCount > 0 ? (
-        <section className="page-stack" aria-labelledby="files-heading">
-          <div className="panel-header">
-            <h2 id="files-heading">{dict.batch.listHeading}</h2>
-            <span className="muted-text tabular-nums">
-              {formatTemplate(dict.imageRoute.processingHint, {
-                count: processor.concurrency,
-              })}
-            </span>
+      <div className="workspace-grid">
+        <div className="workspace-primary page-stack">
+          <div className="mode-tabs" role="group" aria-label={dict.imageRoute.modeTabsLabel}>
+            <button
+              type="button"
+              className="mode-tab"
+              aria-pressed={mode === 'compress'}
+              onClick={() => setMode('compress')}
+            >
+              {dict.imageRoute.compressTab}
+            </button>
+            <button
+              type="button"
+              className="mode-tab"
+              aria-pressed={mode === 'check'}
+              onClick={() => setMode('check')}
+            >
+              {dict.imageRoute.checkTab}
+            </button>
           </div>
 
-          {mode === 'check' ? (
-            <div className="page-stack">
-              {processor.items.map((item) =>
-                item.report ? (
-                  <CheckFilePanel
-                    key={item.id}
-                    filename={item.originalFilename}
-                    report={item.report}
-                    rule={activeRule}
-                    fixDisabled={processingCount > 0}
-                    onFix={() => {
-                      setMode('compress');
-                      void processor.reprocessItem(item.id, {
-                        ...currentConfig(),
-                        mode: 'compress',
-                      });
-                    }}
-                  />
-                ) : (
-                  <BatchItemCard
-                    key={item.id}
-                    item={item}
-                    rule={activeRule}
-                    onRemove={processor.removeItem}
-                  />
-                ),
-              )}
-            </div>
-          ) : (
-            <ul className="batch-list">
-              {processor.items.map((item) =>
-                item.report?.detectedFormat === 'pdf' ? (
-                  <li key={item.id}>
-                    <CheckFilePanel
-                      filename={item.originalFilename}
-                      report={item.report}
-                      rule={activeRule}
-                    />
-                  </li>
-                ) : (
-                  <BatchItemCard
-                    key={item.id}
-                    item={item}
-                    rule={activeRule}
-                    activeDocKind={docKind}
-                    activeAllowBinarize={allowBinarize}
-                    onCompare={setCompareId}
-                    onCrop={setCropId}
-                    onClean={openCleanupModal}
-                    onShare={(id) => void processor.shareItem(id)}
-                    onDownload={processor.downloadItem}
-                    onCancel={processor.cancelItem}
-                    onRemove={processor.removeItem}
-                  />
-                ),
-              )}
-            </ul>
+          <Dropzone
+            onFiles={handleFiles}
+            maxBatchCount={processor.maxBatchCount}
+            isMobile={processor.isMobile}
+          />
+
+          {shareHintVisible && totalCount === 0 && (
+            <p className="muted-text">{dict.shareTarget.hint}</p>
           )}
 
-          {mode === 'compress' &&
-            doneItems.length > 0 &&
-            processingCount === 0 &&
-            errorCount === 0 && (
-              <div className="mascot-state-row">
-                <MascotArt variant="success" size="sm" />
-                <p className="muted-text tabular-nums">
-                  {formatTemplate(dict.batch.summaryCounts, {
-                    done: doneItems.length,
-                    total: totalCount,
-                  })}
-                </p>
-              </div>
-            )}
-
-          {mode === 'compress' && (
-            <BatchActions
-              totalCount={totalCount}
-              doneCount={doneItems.length}
-              processingCount={processingCount}
-              errorCount={errorCount}
-              isZipping={processor.isZipping}
-              onDownloadAll={processor.downloadAllZip}
-              onClearAll={processor.clearAll}
-              statusMessage={processor.liveStatus}
+          {activeRule && totalCount === 0 && (
+            <LimitGauge
+              maxBytes={activeRule.maxBytes}
+              minBytes={activeRule.minBytes}
+              label={sourceRuleName}
             />
           )}
-        </section>
-      ) : (
-        <div className="mascot-empty-row">
-          <MascotArt variant="empty-state" lazy />
-          <p className="muted-text">
-            {mode === 'check' ? dict.imageRoute.checkEmptyHint : dict.imageRoute.dropToStart}
-          </p>
+
+          {totalCount > 0 ? (
+            <section className="page-stack" aria-labelledby="files-heading">
+              <div className="panel-header">
+                <h2 id="files-heading">{dict.batch.listHeading}</h2>
+                <span className="muted-text tabular-nums">
+                  {formatTemplate(dict.imageRoute.processingHint, {
+                    count: processor.concurrency,
+                  })}
+                </span>
+              </div>
+
+              {mode === 'check' ? (
+                <div className="page-stack">
+                  {processor.items.map((item) =>
+                    item.report ? (
+                      <CheckFilePanel
+                        key={item.id}
+                        filename={item.originalFilename}
+                        report={item.report}
+                        rule={activeRule}
+                        fixDisabled={processingCount > 0}
+                        onFix={() => {
+                          setMode('compress');
+                          setLastAppliedSig(configSig);
+                          void processor.reprocessItem(item.id, {
+                            ...currentConfig(),
+                            mode: 'compress',
+                          });
+                        }}
+                      />
+                    ) : (
+                      <BatchItemCard
+                        key={item.id}
+                        item={item}
+                        rule={activeRule}
+                        onRemove={processor.removeItem}
+                      />
+                    ),
+                  )}
+                </div>
+              ) : (
+                <ul className="batch-list">
+                  {processor.items.map((item) =>
+                    item.report?.detectedFormat === 'pdf' ? (
+                      <li key={item.id}>
+                        <CheckFilePanel
+                          filename={item.originalFilename}
+                          report={item.report}
+                          rule={activeRule}
+                        />
+                      </li>
+                    ) : (
+                      <BatchItemCard
+                        key={item.id}
+                        item={item}
+                        rule={activeRule}
+                        activeDocKind={docKind}
+                        activeAllowBinarize={allowBinarize}
+                        onCompare={setCompareId}
+                        onCrop={setCropId}
+                        onClean={openCleanupModal}
+                        onShare={(id) => void processor.shareItem(id)}
+                        onDownload={processor.downloadItem}
+                        onReprocess={handleReprocessItem}
+                        settingsStale={settingsStale}
+                        onCancel={processor.cancelItem}
+                        onRemove={processor.removeItem}
+                      />
+                    ),
+                  )}
+                </ul>
+              )}
+
+              {mode === 'compress' &&
+                doneItems.length > 0 &&
+                processingCount === 0 &&
+                errorCount === 0 && (
+                  <div className="mascot-state-row">
+                    <MascotArt variant="success" size="sm" />
+                    <p className="muted-text tabular-nums">
+                      {formatTemplate(dict.batch.summaryCounts, {
+                        done: doneItems.length,
+                        total: totalCount,
+                      })}
+                    </p>
+                  </div>
+                )}
+
+              {mode === 'compress' && (
+                <BatchActions
+                  totalCount={totalCount}
+                  doneCount={doneItems.length}
+                  processingCount={processingCount}
+                  errorCount={errorCount}
+                  isZipping={processor.isZipping}
+                  onDownloadAll={processor.downloadAllZip}
+                  onClearAll={processor.clearAll}
+                  statusMessage={processor.liveStatus}
+                />
+              )}
+            </section>
+          ) : (
+            <div className="mascot-empty-row">
+              <MascotArt variant="empty-state" lazy />
+              <p className="muted-text">
+                {mode === 'check' ? dict.imageRoute.checkEmptyHint : dict.imageRoute.dropToStart}
+              </p>
+            </div>
+          )}
         </div>
-      )}
+
+        <div className="workspace-sidebar page-stack">
+          <RulePanel
+            activeRule={activeRule}
+            selectedPresetId={selectedPresetId}
+            sourceRuleName={sourceRuleName}
+            onSelectPreset={handleSelectPreset}
+            onApplyCustomRule={handleApplyCustomRule}
+            onClearRule={handleClearRule}
+          />
+
+          {mode === 'compress' && (
+            <QualityControls
+              value={quality}
+              onChange={setQuality}
+              hasRule={Boolean(activeRule)}
+              ruleLockedFormat={Boolean(activeRule && activeRule.formats.length === 1)}
+              ruleLockedDimensions={Boolean(activeRule?.widthPx && activeRule?.heightPx)}
+            />
+          )}
+        </div>
+      </div>
 
       {seoEntry && (
         <section className="seo-intro" aria-label={seoEntry.headline}>
