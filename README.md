@@ -9,7 +9,8 @@
 <p align="center">
   <strong>Get your file under the limit.</strong><br />
   On-device image and PDF compressor for strict upload portals (size bands, exact pixels, format, DPI).<br />
-  No upload endpoint, accounts, ads, analytics, AI calls, or cookie-setting code.
+  No upload endpoint, accounts, ads, analytics, AI calls, or cookie-setting code.<br />
+  <a href="https://compressit.amritanshu8415.workers.dev"><strong>compressit.amritanshu8415.workers.dev</strong></a>
 </p>
 
 <p align="center">
@@ -325,7 +326,7 @@ PDF corpus fixtures are generated with `scripts/generate-pdf-corpus.mjs` and `sc
 
 ## Deployment
 
-Host `dist/` somewhere supporting [public/_headers](./public/_headers) (Cloudflare Pages, Netlify), not GitHub Pages (see FAQ).
+Host `dist/` somewhere supporting [public/_headers](./public/_headers) (Cloudflare Workers static assets, Cloudflare Pages, Netlify), not GitHub Pages (see FAQ). Live deployment: [compressit.amritanshu8415.workers.dev](https://compressit.amritanshu8415.workers.dev).
 
 - **Build:** `npm run build` (Node `22`; min `20.19.0`).
 - **Output:** `dist/` (`260` files, `26.02 MiB` / `27.28 MB`; largest file `gs.wasm` at `14.81 MiB`, under Cloudflare's `25 MiB` cap). Copies `LICENSE` and `THIRD_PARTY_NOTICES.md`.

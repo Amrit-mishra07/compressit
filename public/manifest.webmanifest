@@ -2,7 +2,7 @@
   "name": "compressit",
   "short_name": "compressit",
   "lang": "en",
-  "description": "Free client-side image compressor for strict upload limits.",
+  "description": "Free client-side image and PDF compressor for strict upload limits.",
   "start_url": "/image",
   "scope": "/",
   "display": "standalone",
