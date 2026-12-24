@@ -64,7 +64,50 @@ function normalizeSiteUrl(raw) {
   }
 }
 
-function buildHeadLinks(route, siteUrl, title, description) {
+function buildJsonLd(route, siteUrl, title, description, faqItems) {
+  const appNode = {
+    '@type': 'WebApplication',
+    name: 'compressit',
+    alternateName: title,
+    description,
+    inLanguage: route.lang,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires a modern browser with WebAssembly support.',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+  };
+  if (siteUrl) {
+    appNode.url = `${siteUrl}${route.path}`;
+  }
+  const graph = [appNode];
+  if (Array.isArray(faqItems) && faqItems.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      inLanguage: route.lang,
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    });
+  }
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll(
+    '<',
+    '\\u003c',
+  );
+  return `    <script type="application/ld+json">${json}</script>`;
+}
+
+function buildHeadLinks(route, siteUrl, title, description, faqItems) {
   const enHref = siteUrl ? `${siteUrl}${route.enPath}` : route.enPath;
   const hiHref = siteUrl ? `${siteUrl}${route.hiPath}` : route.hiPath;
   const lines = [];
@@ -85,6 +128,7 @@ function buildHeadLinks(route, siteUrl, title, description) {
   lines.push(`    <link rel="alternate" hreflang="en" href="${escapeAttr(enHref)}" />`);
   lines.push(`    <link rel="alternate" hreflang="hi" href="${escapeAttr(hiHref)}" />`);
   lines.push(`    <link rel="alternate" hreflang="x-default" href="${escapeAttr(enHref)}" />`);
+  lines.push(buildJsonLd(route, siteUrl, title, description, faqItems));
   return lines.join('\n');
 }
 
@@ -161,12 +205,13 @@ async function main() {
     });
 
     const entryUrl = pathToFileURL(path.resolve(ssrDir, 'entry-prerender.mjs')).href;
-    const { PRERENDER_ROUTES, renderRoute, getRouteHead } = await import(entryUrl);
+    const { PRERENDER_ROUTES, renderRoute, getRouteHead, getRouteFaqItems } = await import(entryUrl);
 
     for (const route of PRERENDER_ROUTES) {
       const appHtml = renderRoute(route.path, route.lang);
       const { title, description } = getRouteHead(route.seoId, route.tool, route.lang);
-      const headLinks = buildHeadLinks(route, siteUrl, title, description);
+      const faqItems = getRouteFaqItems(route.tool, route.lang);
+      const headLinks = buildHeadLinks(route, siteUrl, title, description, faqItems);
       const finalHtml = injectIntoTemplate(template, {
         lang: route.lang,
         title,

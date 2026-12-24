@@ -41,3 +41,11 @@ export function getRouteHead(
     description: dict.hero.subhead,
   };
 }
+
+export function getRouteFaqItems(
+  tool: 'image' | 'pdf',
+  lang: Locale,
+): readonly { q: string; a: string }[] {
+  const dict = lang === 'hi' ? hi : en;
+  return tool === 'pdf' ? dict.infoPdf.faqItems : dict.infoImage.faqItems;
+}
