@@ -4,7 +4,11 @@ export type SeoRouteId =
   | 'compressImage20kb'
   | 'compressImage50kb'
   | 'compressImage100kb'
-  | 'compressPdf200kb';
+  | 'compressImage200kb'
+  | 'compressImage1mb'
+  | 'compressPdf100kb'
+  | 'compressPdf200kb'
+  | 'compressPdf500kb';
 
 export interface BaseRouteSpec {
   /** Base English path without trailing slash (e.g. '/compress-image-to-20kb'). */
@@ -61,10 +65,38 @@ export const BASE_ROUTES: readonly BaseRouteSpec[] = [
     priority: '0.9',
   },
   {
+    basePath: '/compress-image-to-200kb',
+    tool: 'image',
+    maxKb: 200,
+    seoId: 'compressImage200kb',
+    priority: '0.9',
+  },
+  {
+    basePath: '/compress-image-to-1mb',
+    tool: 'image',
+    maxKb: 1000,
+    seoId: 'compressImage1mb',
+    priority: '0.8',
+  },
+  {
+    basePath: '/compress-pdf-to-100kb',
+    tool: 'pdf',
+    maxKb: 100,
+    seoId: 'compressPdf100kb',
+    priority: '0.9',
+  },
+  {
     basePath: '/compress-pdf-to-200kb',
     tool: 'pdf',
     maxKb: 200,
     seoId: 'compressPdf200kb',
+    priority: '0.9',
+  },
+  {
+    basePath: '/compress-pdf-to-500kb',
+    tool: 'pdf',
+    maxKb: 500,
+    seoId: 'compressPdf500kb',
     priority: '0.9',
   },
 ] as const;

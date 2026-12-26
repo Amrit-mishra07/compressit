@@ -49,3 +49,15 @@ export function getRouteFaqItems(
   const dict = lang === 'hi' ? hi : en;
   return tool === 'pdf' ? dict.infoPdf.faqItems : dict.infoImage.faqItems;
 }
+
+export function getRouteHowTo(
+  tool: 'image' | 'pdf',
+  lang: Locale,
+): { heading: string; steps: readonly string[] } {
+  const dict = lang === 'hi' ? hi : en;
+  const copy = tool === 'pdf' ? dict.infoPdf : dict.infoImage;
+  return {
+    heading: copy.howItWorksHeading,
+    steps: copy.howItWorksSteps,
+  };
+}

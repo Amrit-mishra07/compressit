@@ -1430,6 +1430,38 @@
     color: var(--color-ink-muted);
   }
 
+  .popular-limits-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .popular-limit-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-min);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-button);
+    border: 1px solid var(--color-border-subtle);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .popular-limit-link:hover {
+    background-color: var(--color-surface-subtle);
+    border-color: var(--color-border-control);
+  }
+
+  .popular-limit-link[aria-current='page'] {
+    background-color: var(--color-accent-soft);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+    font-weight: 600;
+  }
+
   .site-footer {
     display: flex;
     flex-wrap: wrap;
@@ -3002,6 +3034,7 @@
 
     #how-it-works,
     #faq,
+    #popular-limits,
     #source-code,
     .site-footer {
       grid-column: 1 / -1;

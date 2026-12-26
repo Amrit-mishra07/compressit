@@ -3,6 +3,7 @@
 > Free, on-device image and PDF compressor built for strict upload portals (size bands, exact pixels, formats, and DPI). Runs locally in Web Workers and WebAssembly with no upload endpoint, accounts, ads, analytics, AI calls, or cookie-setting code.
 
 - Live app: https://compressit.amritanshu8415.workers.dev
+- Full AI/agent reference: https://compressit.amritanshu8415.workers.dev/llms-full.txt
 - Source code: https://github.com/Amrit-mishra07/compressit
 - License: AGPL-3.0-only
 
@@ -14,7 +15,11 @@
 - https://compressit.amritanshu8415.workers.dev/compress-image-to-20kb — Image target preset: 20 KB
 - https://compressit.amritanshu8415.workers.dev/compress-image-to-50kb — Image target preset: 50 KB
 - https://compressit.amritanshu8415.workers.dev/compress-image-to-100kb — Image target preset: 100 KB
+- https://compressit.amritanshu8415.workers.dev/compress-image-to-200kb — Image target preset: 200 KB
+- https://compressit.amritanshu8415.workers.dev/compress-image-to-1mb — Image target preset: 1 MB (1,000,000 B)
+- https://compressit.amritanshu8415.workers.dev/compress-pdf-to-100kb — PDF target preset: 100 KB
 - https://compressit.amritanshu8415.workers.dev/compress-pdf-to-200kb — PDF target preset: 200 KB
+- https://compressit.amritanshu8415.workers.dev/compress-pdf-to-500kb — PDF target preset: 500 KB
 
 ### Hindi
 - https://compressit.amritanshu8415.workers.dev/hi/image
@@ -22,19 +27,22 @@
 - https://compressit.amritanshu8415.workers.dev/hi/compress-image-to-20kb
 - https://compressit.amritanshu8415.workers.dev/hi/compress-image-to-50kb
 - https://compressit.amritanshu8415.workers.dev/hi/compress-image-to-100kb
+- https://compressit.amritanshu8415.workers.dev/hi/compress-image-to-200kb
+- https://compressit.amritanshu8415.workers.dev/hi/compress-image-to-1mb
+- https://compressit.amritanshu8415.workers.dev/hi/compress-pdf-to-100kb
 - https://compressit.amritanshu8415.workers.dev/hi/compress-pdf-to-200kb
+- https://compressit.amritanshu8415.workers.dev/hi/compress-pdf-to-500kb
+
+## URL query-parameter deep links
+- Image preset: `/image?preset=ibps-po-photo` (`ibps-po-signature`, `ibps-po-thumb`, `ibps-po-declaration`, `generic-form-photo`, `generic-signature`, `generic-email`)
+- Image custom rule: `/image?max=50kb&min=20kb&w=200&h=230&dpi=200&format=jpg&gray=1`
+- PDF target: `/pdf?max=500kb` (also supports `mb` or bare KB number, e.g. `?max=1mb`)
 
 ## Core capabilities
-- **FormRule model & KB safety:** Bounds KB rules to `[minKB * 1024, maxKB * 1000]` bytes so outputs satisfy both decimal and binary portal counters. Displays sizes using `1 KB = 1024 B`.
-- **Image optimisation (`/image`):** Magic-byte detection (catches spoofed extensions like HEIC renamed to `.jpg`), deterministic text rule parser, joint `(scale, quality, chroma subsampling, greyscale)` optimiser scored with local `ssimulacra2.wasm`, MozJPEG / `libwebp` / `oxipng` / `quantette.wasm` (OKLab k-means) / `upng-js`, Sauvola signature cleanup (hard-blocked on photos and thumb impressions), draggable/keyboard crop, px or cm + DPI resize, lossless EXIF/GPS stripping, JPEG `COM` minimum-size padding, before/after slider, store-mode ZIP batch export (`30` files desktop, `15` mobile).
-- **PDF compression (`/pdf`):** Single-file limits (`30 MiB` mobile, `150 MiB` desktop), byte breakdown, five replaceable engines (`lossless-cleanup`, `surgical-images`, lazy-loaded Ghostscript `10.06.0`, lossless CCITT G4 / Flate `mrc-scan`, opt-in `rasterize-smallest`), NFC-only Devanagari text verification, and explicit guards for digital signatures, encryption, forms, and attachments.
-- **Built-in presets:** 4 IBPS CRP PO/MT-XVI (2026) presets verified on 2026-12-22 (photograph `200x230` 20–50 KB, signature `140x60` 10–20 KB, left thumb impression `240x240` 20–50 KB, handwritten declaration `800x400` 50–100 KB) plus 3 generic presets (`form photo`, `signature`, `email`). Always verify against the destination form's current notification.
-
-## Privacy & local storage
-- Strict HTTP CSP (`default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'`).
-- Zero third-party network requests during processing. Optional same-origin lazy fetch of self-hosted `gs.wasm` (`14.81 MiB`) when Ghostscript is needed.
-- Local browser storage used strictly on-device: `localStorage` (`compressit_has_success`), `sessionStorage` (banner dismissal), `IndexedDB` (`compressit-share-target`, deleted after handoff), and `Cache API` (`compressit-runtime-assets-v1`, `compressit-pdfjs-v1`, `compressit-gs-v1`).
+- **FormRule KB safety:** Keeps outputs inside `[minKB * 1024, maxKB * 1000]` bytes to pass both decimal and binary portal counters; displays sizes with `1 KB = 1024 B`.
+- **Image optimisation:** Magic-byte format detection, deterministic rule text parser, joint `(scale, quality, chroma, greyscale)` search scored by local `ssimulacra2.wasm`, MozJPEG / `libwebp` / `oxipng` / `quantette.wasm` (OKLab k-means) / `upng-js`, Sauvola signature cleanup (blocked on photos/thumbs), manual crop, px or cm + DPI resize, lossless EXIF/GPS stripping, JPEG `COM` minimum-size padding, store-mode ZIP batch export (`30` desktop / `15` mobile).
+- **PDF compression:** Byte breakdown first (`30 MiB` mobile / `150 MiB` desktop), five engines (`lossless-cleanup`, `surgical-images`, lazy Ghostscript `10.06.0`, lossless CCITT G4/Flate `mrc-scan`, opt-in `rasterize-smallest`), NFC-only Devanagari text guard, and protection for signed, encrypted, form, and attachment PDFs.
 
 ## Known limits
-- Automated tests ran in Chromium (desktop and emulated mobile); Safari, Firefox, Brave, physical iOS/Android hardware, and real camera `.heic` decoding remain untested.
-- No server-side API or CLI yet; `compressit` runs as a browser application / installable PWA (with Android Share Target).
+- Automated tests ran on Chromium (desktop and emulated mobile); Safari, Firefox, Brave, physical iOS/Android hardware, and real camera `.heic` decoding remain untested.
+- Browser-only PWA (no server API or CLI yet).

@@ -696,6 +696,7 @@ export const en = {
     footerNavLabel: 'Legal and source links',
     madeBy: 'Made by Amritanshu',
     madeByAria: 'Made by Amritanshu',
+    popularLimitsHeading: 'Popular size limits',
   },
   checkFile: {
     heading: 'Check my file',
@@ -994,6 +995,48 @@ export const en = {
         'GPS location and EXIF camera tags are stripped automatically during compression.',
       ],
     },
+    compressImage200kb: {
+      title: 'Compress image to 200 KB online, on your device — compressit',
+      description:
+        'Reduce JPG, PNG, WebP, or HEIC images under 200 KB locally in your browser. Ideal for clear document scans, ID photos, and online forms with no uploads.',
+      headline: 'Compress image under 200 KB',
+      subhead: 'Target pre-set to 200 KB. Processed on your device — nothing is uploaded.',
+      intro:
+        'Under 200 KB preserves sharp text and photo detail for single-page document scans, marksheet photos, and KYC uploads while fitting standard portal ceilings on both 1,000-byte and 1,024-byte KB calculators.',
+      tips: [
+        'Use JPG for camera photos and coloured scans; keep PNG only for flat graphics or screenshots.',
+        'For photographed documents, crop out excess table background before compressing to preserve readable text.',
+        'GPS location and camera metadata are removed locally without uploading your file.',
+      ],
+    },
+    compressImage1mb: {
+      title: 'Compress image to 1 MB online, on your device — compressit',
+      description:
+        'Shrink large phone photos and scans under 1 MB inside your browser. Zero uploads, private metadata stripped automatically, high visual detail preserved.',
+      headline: 'Compress image under 1 MB',
+      subhead: 'Target pre-set to 1 MB. Processed on your device — nothing is uploaded.',
+      intro:
+        'A 1 MB cap works well for email attachments, profile uploads, and high-detail document images. compressit tunes resolution and quality together so 12 MP phone photos stay crisp below 1,000,000 bytes.',
+      tips: [
+        'Auto format keeps compatible photos as JPG and switches only when the active rule requires it.',
+        'Batch up to 30 images on desktop or 15 on mobile and download them together as a ZIP.',
+        'Use the Compare view at 2× zoom if you want to verify fine details before sending.',
+      ],
+    },
+    compressPdf100kb: {
+      title: 'Compress PDF to 100 KB online, on your device — compressit',
+      description:
+        'Reduce PDF files under 100 KB locally in your browser. Inspects images, fonts, forms, and signatures before compressing. Nothing is uploaded.',
+      headline: 'Compress PDF under 100 KB',
+      subhead: 'Target pre-set to 100 KB. Analysed and compressed on your device.',
+      intro:
+        'A 100 KB PDF limit is tight, especially for multi-page scans or documents with embedded fonts. compressit measures where the bytes live first, replaces only safe image streams, and tells you upfront if fixed fonts or attachments set a higher floor.',
+      tips: [
+        'If your scan cannot reach 100 KB losslessly, check the breakdown card to see whether images or fonts dominate.',
+        'Selectable text, links, and fillable forms survive default image-only compression.',
+        'Signed PDFs are blocked from modification until you explicitly confirm breaking the signature.',
+      ],
+    },
     compressPdf200kb: {
       title: 'Compress PDF to 200 KB online, on your device — compressit',
       description:
@@ -1006,6 +1049,20 @@ export const en = {
         'Digital PDFs with heavy embedded fonts or attachments may have a floor above 200 KB; check the breakdown card.',
         'Signed PDFs and fillable forms are protected unless you explicitly allow changes.',
         'If normal compression stays above 200 KB and selectable text is not required, you can opt into smallest rasterised mode.',
+      ],
+    },
+    compressPdf500kb: {
+      title: 'Compress PDF to 500 KB online, on your device — compressit',
+      description:
+        'Compress resumes, marksheets, and multi-page PDFs under 500 KB in your browser. Private local processing with page and Devanagari text checks.',
+      headline: 'Compress PDF under 500 KB',
+      subhead: 'Target pre-set to 500 KB. Analysed and compressed on your device.',
+      intro:
+        'Under 500 KB is the sweet spot for resumes, certificates, and multi-page scanned applications. compressit allocates the byte budget across images to lift the weakest page first while keeping selectable text intact.',
+      tips: [
+        'Compare pages side by side after compression to check small stamps, signatures, and Hindi/Devanagari text.',
+        'If a password-protected PDF needs unlocking, the password stays strictly in memory on your device.',
+        'Ghostscript (~15 MB) downloads once from the same origin only when fonts or vectors need deeper reduction.',
       ],
     },
   },

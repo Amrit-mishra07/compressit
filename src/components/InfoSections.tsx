@@ -1,4 +1,5 @@
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
+import { SEO_ROUTES } from '../data/seoRoutes';
 import { isPdfPathname, useI18n } from '../i18n';
 
 export interface InfoSectionsProps {
@@ -8,10 +9,13 @@ export interface InfoSectionsProps {
 
 export function InfoSections({ sourceCodeUrl, mode }: InfoSectionsProps) {
   const location = useLocation();
-  const { dict } = useI18n();
+  const { dict, lang } = useI18n();
   const hasExternalSource = Boolean(sourceCodeUrl && sourceCodeUrl.trim().length > 0);
   const resolvedMode: 'image' | 'pdf' = mode ?? (isPdfPathname(location.pathname) ? 'pdf' : 'image');
   const sectionCopy = resolvedMode === 'pdf' ? dict.infoPdf : dict.infoImage;
+  const currentPath = location.pathname.length > 1 && location.pathname.endsWith('/')
+    ? location.pathname.slice(0, -1)
+    : location.pathname;
 
   return (
     <div className="info-sections">
@@ -34,6 +38,27 @@ export function InfoSections({ sourceCodeUrl, mode }: InfoSectionsProps) {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="info-section" id="popular-limits" aria-labelledby="popular-limits-heading">
+        <h2 id="popular-limits-heading">{dict.info.popularLimitsHeading}</h2>
+        <nav className="popular-limits-nav" aria-label={dict.info.popularLimitsHeading}>
+          {SEO_ROUTES.map((route) => {
+            if (!route.seoId) return null;
+            const href = lang === 'hi' ? `/hi${route.basePath}` : route.basePath;
+            const isCurrent = currentPath === href;
+            return (
+              <Link
+                key={href}
+                to={href}
+                className="popular-limit-link"
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                {dict.seo[route.seoId].headline}
+              </Link>
+            );
+          })}
+        </nav>
       </section>
 
       <section className="info-section" id="privacy" aria-labelledby="privacy-heading">

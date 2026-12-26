@@ -64,7 +64,7 @@ function normalizeSiteUrl(raw) {
   }
 }
 
-function buildJsonLd(route, siteUrl, title, description, faqItems) {
+function buildJsonLd(route, siteUrl, title, description, faqItems, howTo) {
   const appNode = {
     '@type': 'WebApplication',
     name: 'compressit',
@@ -75,6 +75,12 @@ function buildJsonLd(route, siteUrl, title, description, faqItems) {
     operatingSystem: 'Any',
     browserRequirements: 'Requires a modern browser with WebAssembly support.',
     isAccessibleForFree: true,
+    softwareVersion: '0.1.0',
+    author: {
+      '@type': 'Person',
+      name: 'Amritanshu',
+    },
+    codeRepository: 'https://github.com/Amrit-mishra07/compressit',
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -100,6 +106,47 @@ function buildJsonLd(route, siteUrl, title, description, faqItems) {
       })),
     });
   }
+  if (howTo && Array.isArray(howTo.steps) && howTo.steps.length > 0) {
+    graph.push({
+      '@type': 'HowTo',
+      name: howTo.heading,
+      description,
+      inLanguage: route.lang,
+      totalTime: 'PT1M',
+      step: howTo.steps.map((text, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        text,
+      })),
+    });
+  }
+  if (siteUrl && route.seoId) {
+    const parentPath = route.lang === 'hi' ? `/hi/${route.tool}` : `/${route.tool}`;
+    const parentName = route.tool === 'pdf' ? 'PDF' : 'Image';
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'compressit',
+          item: `${siteUrl}${route.lang === 'hi' ? '/hi/image' : '/image'}`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: parentName,
+          item: `${siteUrl}${parentPath}`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: title,
+          item: `${siteUrl}${route.path}`,
+        },
+      ],
+    });
+  }
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll(
     '<',
     '\\u003c',
@@ -107,7 +154,7 @@ function buildJsonLd(route, siteUrl, title, description, faqItems) {
   return `    <script type="application/ld+json">${json}</script>`;
 }
 
-function buildHeadLinks(route, siteUrl, title, description, faqItems) {
+function buildHeadLinks(route, siteUrl, title, description, faqItems, howTo) {
   const enHref = siteUrl ? `${siteUrl}${route.enPath}` : route.enPath;
   const hiHref = siteUrl ? `${siteUrl}${route.hiPath}` : route.hiPath;
   const lines = [];
@@ -120,6 +167,9 @@ function buildHeadLinks(route, siteUrl, title, description, faqItems) {
     lines.push('    <meta property="og:image:width" content="1200" />');
     lines.push('    <meta property="og:image:height" content="630" />');
     lines.push(`    <meta name="twitter:image" content="${escapeAttr(ogImage)}" />`);
+    lines.push(
+      `    <link rel="sitemap" type="application/xml" href="${escapeAttr(`${siteUrl}/sitemap.xml`)}" />`,
+    );
   }
   lines.push(`    <meta property="og:title" content="${escapeAttr(title)}" />`);
   lines.push(`    <meta property="og:description" content="${escapeAttr(description)}" />`);
@@ -128,7 +178,7 @@ function buildHeadLinks(route, siteUrl, title, description, faqItems) {
   lines.push(`    <link rel="alternate" hreflang="en" href="${escapeAttr(enHref)}" />`);
   lines.push(`    <link rel="alternate" hreflang="hi" href="${escapeAttr(hiHref)}" />`);
   lines.push(`    <link rel="alternate" hreflang="x-default" href="${escapeAttr(enHref)}" />`);
-  lines.push(buildJsonLd(route, siteUrl, title, description, faqItems));
+  lines.push(buildJsonLd(route, siteUrl, title, description, faqItems, howTo));
   return lines.join('\n');
 }
 
@@ -205,13 +255,15 @@ async function main() {
     });
 
     const entryUrl = pathToFileURL(path.resolve(ssrDir, 'entry-prerender.mjs')).href;
-    const { PRERENDER_ROUTES, renderRoute, getRouteHead, getRouteFaqItems } = await import(entryUrl);
+    const { PRERENDER_ROUTES, renderRoute, getRouteHead, getRouteFaqItems, getRouteHowTo } =
+      await import(entryUrl);
 
     for (const route of PRERENDER_ROUTES) {
       const appHtml = renderRoute(route.path, route.lang);
       const { title, description } = getRouteHead(route.seoId, route.tool, route.lang);
       const faqItems = getRouteFaqItems(route.tool, route.lang);
-      const headLinks = buildHeadLinks(route, siteUrl, title, description, faqItems);
+      const howTo = getRouteHowTo(route.tool, route.lang);
+      const headLinks = buildHeadLinks(route, siteUrl, title, description, faqItems, howTo);
       const finalHtml = injectIntoTemplate(template, {
         lang: route.lang,
         title,

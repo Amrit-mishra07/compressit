@@ -18,6 +18,7 @@ import { PDF_TARGET_PRESETS } from '../pdf/constants';
 import type { PdfAnalysis, PdfTargetSpec } from '../types/pdf';
 import { canShareFile, shareFile, triggerDownload } from '../utils/download';
 import { consumeSharedFiles, isShareTargetLikelySupported } from '../utils/shareTarget';
+import { parsePdfQueryTarget } from '../utils/urlRuleParams';
 
 const DEFAULT_PRESET = PDF_TARGET_PRESETS[2] ?? PDF_TARGET_PRESETS[0]!;
 
@@ -78,7 +79,26 @@ export function PdfRoute({ initialMaxKb, seoRouteId }: PdfRouteProps) {
   const seoEntry = seoRouteId ? dict.seo[seoRouteId] : undefined;
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [target, setTarget] = useState<PdfTargetSpec>(() => createInitialTarget(initialMaxKb));
+  const [target, setTarget] = useState<PdfTargetSpec>(() => {
+    const queryTarget = parsePdfQueryTarget(location.search);
+    if (queryTarget) {
+      const matched = PDF_TARGET_PRESETS.find((preset) => preset.kbValue === queryTarget.kbValue);
+      return matched
+        ? {
+            mode: 'max',
+            maxBytes: matched.maxBytes,
+            kbValue: matched.kbValue,
+            unit: matched.unit,
+          }
+        : {
+            mode: 'max',
+            maxBytes: queryTarget.maxBytes,
+            kbValue: queryTarget.kbValue,
+            unit: queryTarget.unit,
+          };
+    }
+    return createInitialTarget(initialMaxKb);
+  });
   const [guards, setGuards] = useState<PdfGuardsState>(DEFAULT_GUARDS);
   const [shareHintVisible, setShareHintVisible] = useState(false);
   const [shareNotice, setShareNotice] = useState<string | null>(null);

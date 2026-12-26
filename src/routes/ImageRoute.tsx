@@ -22,6 +22,7 @@ import { useBatchProcessor } from '../hooks/useBatchProcessor';
 import { useWorkStatus } from '../hooks/useWorkStatus';
 import { useI18n } from '../i18n';
 import { consumeSharedFiles, isShareTargetLikelySupported } from '../utils/shareTarget';
+import { parseImageQueryRule } from '../utils/urlRuleParams';
 
 type WorkspaceMode = 'compress' | 'check';
 
@@ -68,16 +69,50 @@ export function ImageRoute({ initialMaxKb, seoRouteId }: ImageRouteProps) {
   const seoEntry = seoRouteId ? dict.seo[seoRouteId] : undefined;
 
   const [mode, setMode] = useState<WorkspaceMode>('compress');
+  const [initialQueryRule] = useState(() => parseImageQueryRule(location.search));
   const [activeRule, setActiveRule] = useState<FormRule | undefined>(() =>
-    createInitialRule(initialMaxKb),
+    initialQueryRule ? initialQueryRule.rule : createInitialRule(initialMaxKb),
   );
-  const [selectedPresetId, setSelectedPresetId] = useState<string | null>(null);
+  const [selectedPresetId, setSelectedPresetId] = useState<string | null>(
+    () => initialQueryRule?.preset?.id ?? null,
+  );
   const [sourceRuleName, setSourceRuleName] = useState<string | undefined>(() =>
-    initialMaxKb ? `≤ ${initialMaxKb} KB` : undefined,
+    initialQueryRule
+      ? initialQueryRule.preset
+        ? getPresetLabel(initialQueryRule.preset.labelKey)
+        : initialQueryRule.label
+      : initialMaxKb
+        ? `≤ ${initialMaxKb} KB`
+        : undefined,
   );
-  const [docKind, setDocKind] = useState<DocKind | undefined>(undefined);
-  const [allowBinarize, setAllowBinarize] = useState(() => !initialMaxKb);
-  const [quality, setQuality] = useState<QualityControlsState>(DEFAULT_QUALITY);
+  const [docKind, setDocKind] = useState<DocKind | undefined>(
+    () => initialQueryRule?.preset?.docKind,
+  );
+  const [allowBinarize, setAllowBinarize] = useState(() =>
+    initialQueryRule?.preset
+      ? initialQueryRule.preset.allowBinarize &&
+        initialQueryRule.preset.docKind !== 'thumb' &&
+        initialQueryRule.preset.docKind !== 'photo'
+      : !initialMaxKb,
+  );
+  const [quality, setQuality] = useState<QualityControlsState>(() => {
+    const qRule = initialQueryRule?.rule;
+    if (!qRule) return DEFAULT_QUALITY;
+    return {
+      ...DEFAULT_QUALITY,
+      makeItUnder: true,
+      resize:
+        qRule.widthPx && qRule.heightPx
+          ? {
+              mode: 'px',
+              widthPx: qRule.widthPx,
+              heightPx: qRule.heightPx,
+              fit: 'contain',
+            }
+          : DEFAULT_QUALITY.resize,
+      grayscale: Boolean(qRule.grayscale),
+    };
+  });
   const [shareHintVisible, setShareHintVisible] = useState(false);
   const [shareNotice, setShareNotice] = useState<string | null>(null);
 
