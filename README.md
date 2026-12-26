@@ -36,9 +36,9 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/image-desktop-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="./docs/screenshots/image-desktop-light.png" />
-    <img src="./docs/screenshots/image-desktop-light.png" alt="compressit image result card showing photo-12mp.jpg compressed under 100 KB on-device" width="720" />
+    <img src="./docs/screenshots/image-desktop-light.png" alt="compressit 2-column laptop workspace showing photo-12mp.jpg compressed under 100 KB with Refresh icon, Form preset explainer, and branded SelectField" width="720" />
   </picture><br />
-  <sub>Synthetic <code>photo-12mp.jpg</code> under decimal 100 KB on-device (gauge shows binary 97.7 KiB ceiling as 97.7 KB).</sub>
+  <sub>Synthetic <code>photo-12mp.jpg</code> under decimal 100 KB in the 2-column laptop workspace (top-right Refresh icon, <code>Form preset</code> explainer, branded <code>SelectField</code>; gauge shows binary 97.7 KiB ceiling as 97.7 KB).</sub>
 </p>
 
 ---
@@ -59,7 +59,7 @@ A single `FormRule` drives presets, parsing, checks, optimisation, verification,
 ## More views
 
 <p align="center">
-  <img src="./docs/screenshots/pdf-desktop-light.png" alt="compressit PDF result view showing photo-heavy.pdf compressed under 200 KB with kept capabilities" width="720" /><br />
+  <img src="./docs/screenshots/pdf-desktop-light.png" alt="compressit PDF result view showing photo-heavy.pdf compressed under 200 KB with kept capabilities" width="680" /><br />
   <sub>Synthetic <code>photo-heavy.pdf</code> under decimal 200 KB via <code>surgical-images</code> (gauge shows binary 195.3 KiB ceiling as 195.3 KB).</sub>
 </p>
 
@@ -74,8 +74,8 @@ A single `FormRule` drives presets, parsing, checks, optimisation, verification,
 <summary>Landing screen view</summary>
 
 <p align="center">
-  <img src="./docs/screenshots/image-empty-light.png" alt="compressit empty landing screen on /image with dropzone and preset buttons" width="720" /><br />
-  <sub>Empty <code>/image</code> landing view showing the Compress/Check toggle, dropzone, and quick size targets.</sub>
+  <img src="./docs/screenshots/image-empty-light.png" alt="compressit empty 2-column landing screen on /image with dropzone, Hit the limit strip, Form preset explainer, and branded SelectField" width="720" /><br />
+  <sub>Empty <code>/image</code> 2-column landing view showing the Compress/Check toggle, dropzone, quiet <code>Hit the limit</code> strip, <code>Form preset</code> explainer, branded <code>SelectField</code>, and quick size targets.</sub>
 </p>
 
 </details>
@@ -84,7 +84,7 @@ A single `FormRule` drives presets, parsing, checks, optimisation, verification,
 
 ## Presets and edge cases
 
-Caps: **30/15 images** and **150/30 MiB PDFs** (desktop/mobile). EN and `/hi/*` routes (`/` → `/image`, `/hi` → `/hi/image`, localised 404), offline shell, and Android Share Target (`POST /share-target`).
+Caps: **30/15 images** and **150/30 MiB PDFs** (desktop/mobile). **20** prerendered EN and `/hi/*` routes (`/` → `/image`, `/hi` → `/hi/image`, 8 SEO limit pages per language, localised 404), offline shell, and Android Share Target (`POST /share-target`).
 
 ### Built-in image presets
 
@@ -117,6 +117,33 @@ IBPS CRP PO/MT-XVI (2026) verified `2026-12-22` vs [photo_upload_guide.pdf][ibps
 | Risky filenames | Non-ASCII / spaces | Flags names; ASCII rename and store-mode ZIP (`fflate`) |
 | Complex PDFs | Signatures / forms | Explicit opt-in before breaking; notes xref recovery |
 | Devanagari PDF | Broken conjuncts | NFC `textDiff.ts` guard (`>= 0.995`, no new `\uFFFD`) |
+
+### Workspace and discovery
+
+| Feature | Details |
+| --- | --- |
+| Responsive layout | 2-column laptop/desktop workspace (`>=1024px`, `1120px` max, `42px` fine-pointer targets); tablet (`768–1023px`) centred `760px` (`48px` touch targets) |
+| Branded `SelectField` | Progressive `appearance: base-select` (`@supports not` fallback for Firefox) with option descriptions on 5 of 6 selects (label-only compare page in PDF results) |
+| Live re-compress | `250 ms` debounced re-run on setting changes, top-right Refresh icon, preset explainer, and `presetOverriddenByRule` note when a size rule + `Make it under` override `Smallest / Balanced / Sharpest` |
+| Quiet extras | CSP-safe `Hit the limit` mini-game on empty `/image` (`LimitGame.tsx`, CSSOM custom properties, zero inline `style=`); `Made by Amritanshu` footer credit |
+| SEO & AI readiness | `/llms.txt` & `/llms-full.txt`, `WebApplication` / `FAQPage` / `HowTo` JSON-LD (plus `BreadcrumbList` with `SITE_URL`), `#popular-limits` links, passive `google-site-verification` meta tag, and URL deep links |
+
+<details>
+<summary>Prerendered routes (20) and URL query-parameter deep links</summary>
+
+Each EN base path below has a matching `/hi/*` Hindi sibling (`20` prerendered routes total, all linked from `#popular-limits` for SEO landing pages):
+
+- **Core:** `/image`, `/pdf`
+- **Image limits:** `/compress-image-to-20kb`, `/compress-image-to-50kb`, `/compress-image-to-100kb`, `/compress-image-to-200kb`, `/compress-image-to-1mb` (`1,000,000 B`)
+- **PDF limits:** `/compress-pdf-to-100kb`, `/compress-pdf-to-200kb`, `/compress-pdf-to-500kb`
+
+**Deep-link parameters** (`src/utils/urlRuleParams.ts`; `?shared=1` is ignored):
+
+- **Image preset:** `/image?preset=<id>` (`ibps-po-photo`, `ibps-po-signature`, `ibps-po-thumb`, `ibps-po-declaration`, `generic-form-photo`, `generic-signature`, `generic-email`)
+- **Image custom rule:** `/image?max=<val>[b|kb|mb]` (`1,024–50,000,000 B`, default `kb`; required without a valid `preset`) plus optional `min` (`0–50,000,000 B`), `w`/`h` (`1–16,384 px`), `dpi` (`36–1,200`), `format` (`jpg`/`jpeg`/`png`/`webp`), and `gray` (`1`/`true`)
+- **PDF target:** `/pdf?max=<val>[b|kb|mb]` (`10,000–150,000,000 B`, default `kb`)
+
+</details>
 
 ---
 
@@ -181,8 +208,10 @@ compressit/
 │   ├── brand/                    # Deployed SVGs, mascot WebPs, og-image.png (1200×630)
 │   ├── icons/                    # 180/192/512 and maskable PNG icons
 │   ├── favicon.{ico,svg}         # Browser favicons
-│   ├── manifest.webmanifest      # Web app manifest and Android share target
+│   ├── manifest.webmanifest      # Web app manifest (image and PDF) and Android share target
 │   ├── robots.txt                # Base robots file (prerender adds Sitemap when SITE_URL is set)
+│   ├── llms.txt                  # Concise AI/agent reference (3,856 B)
+│   ├── llms-full.txt             # Extended AI/agent reference (8,229 B)
 │   ├── pdfjs/                    # Gitignored pdf.js assets (copied by pdf:assets)
 │   └── wasm/                     # Prebuilt ssimulacra2.wasm & quantette.wasm (+ gitignored gs/)
 ├── scripts/                      # copy-pdf-assets, prerender, serve-dist, bench, corpus generators
@@ -192,9 +221,9 @@ compressit/
 │   ├── entry-prerender.tsx       # Static HTML prerender entry point
 │   ├── sw.ts                     # Workbox injectManifest service worker
 │   ├── codecs/                   # Replaceable image codecs, quantisers, heic-to/csp split
-│   ├── components/               # UI components (Header, MascotArt, InfoSections, pdf/*)
+│   ├── components/               # Header, MascotArt, InfoSections, SelectField, LimitGame, pdf/*
 │   ├── core/                     # FormRule model, parser, checker, metadata, safety
-│   ├── data/                     # presets.ts & seoRoutes.ts (12 prerendered routes)
+│   ├── data/                     # presets.ts & seoRoutes.ts (20 prerendered routes)
 │   ├── hooks/                    # Processors, PWA lifecycle, Wake Lock, beforeunload guards
 │   ├── i18n/                     # en.ts + lazy Hindi bundle (hi.ts, hi/)
 │   ├── optimize/                 # Joint search, classify, crop, signature, perspective.ts
@@ -202,7 +231,7 @@ compressit/
 │   ├── routes/                   # ImageRoute, PdfRoute, NotFoundRoute
 │   ├── styles/                   # Design tokens, dark mode, responsive layout
 │   ├── types/                    # codecs.ts, index.ts, pdf.ts, worker.ts
-│   ├── utils/                    # browser, device, download, qualityWords, shareTarget, zip
+│   ├── utils/                    # browser, device, download, qualityWords, shareTarget, urlRuleParams, zip
 │   └── worker/                   # Image and PDF Web Workers
 ├── tests/
 │   ├── corpus/                   # Committed synthetic corpus manifests (zero PII)
@@ -218,13 +247,13 @@ compressit/
 └── THIRD_PARTY_NOTICES.md        # Single source of truth for deps, crates, fonts & runtime assets
 ```
 
-- **Service worker (`vite-plugin-pwa@2.0.0`, `injectManifest`):** Precaches **26 entries (`1,485.17 KiB` / `1,520,818 B`)** including the app shell, brand SVGs, mascot WebPs, and `assets/hi-*.js`. Excludes `brand/og-image.png`, all `.wasm`, `gs.wasm`, `heic-to`, `pdf.worker`, `pdf-`, and `pdfjs/`. **Caveat:** only `index.html` (`1,414 B`) is precached — none of the 12 prerendered `<route>/index.html` files are precached because `scripts/prerender.mjs` runs after `vite build`; offline navigations fall back to `/index.html`.
+- **Service worker (`vite-plugin-pwa@2.0.0`, `injectManifest`):** Precaches **26 entries (`1,526.42 KiB` / `1,563,050 B`)** including the app shell, brand SVGs, mascot WebPs, and `assets/hi-*.js`. Excludes `brand/og-image.png`, `llms.txt`, `llms-full.txt`, all `.wasm`, `gs.wasm`, `heic-to`, `pdf.worker`, `pdf-`, and `pdfjs/`. **Caveat:** only `index.html` (`1,521 B`) is precached — none of the 20 prerendered `<route>/index.html` files are precached because `scripts/prerender.mjs` runs after `vite build`; offline navigations fall back to `/index.html`.
 - **Runtime caches (`CacheFirst`, 30 days, `purgeOnQuotaError: true`):** `compressit-runtime-assets-v1` (`maxEntries: 40`) caches lazy codecs/WASM; `compressit-pdfjs-v1` (`maxEntries: 220`) caches static `pdf.js` files; `compressit-gs-v1` is owned solely by `gsLoader.ts` (`\0asm`-checked streaming fetch).
 - **Zero-import Rust WASM:** `public/wasm/ssimulacra2.wasm` (`44,673 B` / `43.63 KiB`) builds `ssimulacra2@0.5.1` + `yuvxyb@0.4.2` with vendored `v_frame@0.3.9` patched to drop an unused `#[wasm_bindgen]` attribute ([PATCH.md](./wasm/ssimulacra2-wasm/vendor/v_frame/PATCH.md)). `public/wasm/quantette.wasm` (`78,114 B` / `76.28 KiB`) builds `quantette@0.6.0` OKLab Wu (`BinnerU8x3<64, 64, 64>`) + deterministic k-means (`seed=0`) for opaque PNGs; semi-transparent PNGs route to `upng-js` because `quantette` is RGB-only.
 - **Worker rendering & memory:** `src/pdf/pdfjsRuntime.ts` runs `pdfjs-dist@6.5.438` in single-thread fake-worker mode with `disableFontFace: true` when `document` is absent or non-HTTP so `OffscreenCanvas` avoids tofu boxes. Concurrency caps at `1` on iOS/iPadOS or `<= 4 GB` / unknown device memory, otherwise `3`.
 - **PDF engine specifics:** `surgical-images` pairs `/SMask` streams via union-find, enforces `INK_OVERLAP_MIN = 0.85` on text-like images where feasible, and checks JPEG `SOF` component count before declaring `/DeviceGray`. `mrc-scan` picks the smaller lossless `CCITTFaxDecode` `/K -1` or packed 1-bit `FlateDecode` mask while keeping `3 Tr` OCR text. `rasterize-smallest` requires explicit opt-in.
 - **Core helper exports:** `imagesToPdf.ts` and `splitPdf.ts` are re-exported from `src/pdf/index.ts`; `src/optimize/perspective.ts` is not re-exported from `src/optimize/index.ts`.
-- **HTML/manifest note:** `index.html` and `public/manifest.webmanifest` descriptions still reference image compression only (PDF tools share the same app shell).
+- **HTML, manifest & structured data:** `index.html` and `public/manifest.webmanifest` descriptions both cover image and PDF compression. `index.html` carries a passive `google-site-verification` meta tag (zero scripts, external requests, cookies, or CSP change), and `scripts/prerender.mjs` emits `WebApplication`, `FAQPage`, and `HowTo` JSON-LD on all 20 routes (plus `BreadcrumbList` on the 16 SEO landing pages and `<link rel="sitemap">` when `SITE_URL` is set).
 
 </details>
 
@@ -282,7 +311,7 @@ Node `>=20.19.0` (CI uses `22`). Exact dependency versions; `pdf:assets` runs be
 npm install
 npm run dev     # Starts Vite after copying PDF/GS assets
 npm test        # Runs Vitest suites
-npm run build   # Builds dist/ and prerenders 12 EN/HI routes
+npm run build   # Builds dist/ and prerenders 20 EN/HI routes
 ```
 
 ### Where to extend
@@ -318,7 +347,7 @@ PDF corpus fixtures are generated with `scripts/generate-pdf-corpus.mjs` and `sc
 
 **CI and test inventory:**
 - `.github/workflows/ci.yml` runs `npm ci --no-audit --no-fund`, `npm run pdf:assets`, `npm run typecheck`, `npx vitest run` **excluding** `tests/integration/**` and the 3 fixture-reading unit tests (`src/pdf/__tests__/surgicalImages.test.ts`, `src/pdf/__tests__/splitPdf.test.ts`, `src/codecs/__tests__/codecs.test.ts`), and `npm run build` with `VITE_SOURCE_URL`. Playwright E2E runs locally only.
-- Repository test suite contains **39 `.test.ts` files** (**36** under `src/` + **3** under `tests/integration/`) and **3 Playwright E2E specs** (`stage1.spec.ts`, `pdf.spec.ts`, `stage3.spec.ts`). Live CI status is shown by the badge above.
+- Repository test suite contains **40 `.test.ts` files** (**37** under `src/` + **3** under `tests/integration/`, including `src/utils/__tests__/urlRuleParams.test.ts`) and **3 Playwright E2E specs** (`stage1.spec.ts`, `pdf.spec.ts`, `stage3.spec.ts`). Live CI status is shown by the badge above.
 
 </details>
 
@@ -329,12 +358,12 @@ PDF corpus fixtures are generated with `scripts/generate-pdf-corpus.mjs` and `sc
 Host `dist/` somewhere supporting [public/_headers](./public/_headers) (Cloudflare Workers static assets, Cloudflare Pages, Netlify), not GitHub Pages (see FAQ). Live deployment: [compressit.amritanshu8415.workers.dev](https://compressit.amritanshu8415.workers.dev).
 
 - **Build:** `npm run build` (Node `22`; min `20.19.0`).
-- **Output:** `dist/` (`260` files, `26.02 MiB` / `27.28 MB`; largest file `gs.wasm` at `14.81 MiB`, under Cloudflare's `25 MiB` cap). Copies `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- **Output:** `dist/` (`270` files, `26.35 MiB` / `27.63 MB`; `271` when `SITE_URL` emits `sitemap.xml`; largest file `gs.wasm` at `14.81 MiB`, under Cloudflare's `25 MiB` cap). Copies `LICENSE`, `THIRD_PARTY_NOTICES.md`, `llms.txt`, and `llms-full.txt`.
 
 | Variable | Effect |
 | --- | --- |
 | `VITE_SOURCE_URL` | Sets UI source-code link (none hardcoded). |
-| `SITE_URL` | Optional origin for canonical/OG tags, `sitemap.xml`, and `Sitemap:` in `robots.txt`. |
+| `SITE_URL` | Optional origin for canonical/OG/Twitter tags, `<link rel="sitemap">`, `appNode.url`, `BreadcrumbList` JSON-LD (16 SEO landing pages), `sitemap.xml`, and `Sitemap:` in `robots.txt`. |
 
 ---
 
